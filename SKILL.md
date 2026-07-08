@@ -9,32 +9,31 @@ description: >-
 agent_created: true
 ---
 
-# Dual Framework Personality Assessment (MBTI + Big Five)
+# 双框架人格评估（MBTI + Big Five）
 
-## TL;DR (速查)
+## 速查
 
-- **What**: Observe user behavior → record signals → build MBTI + Big Five profiles → generate dual-framework HTML report on request
-- **When**: Skill loads on MBTI/personality/Big Five topics; records silently; reports on explicit request
-- **Profile**: `$SKILL_DIR/mbti-profile.json` (dual framework: MBTI 4 dims + Big5 5 dims, 0-100 scores, observations per dimension)
-- **Report**: Run `python scripts/generate_report.py` → auto-saves to user-defined path (default: Desktop/mbti-report.html)
-- **Output path**: The report saves to the path stored in profile metadata (`report_output_dir`). On first report generation, ask the user where to save reports — use `clarify` to confirm a path, store it in the profile's `metadata.report_output_dir`, and write the file there.
-- **Privacy**: First observation gets a one-line notice; user can request deletion at any time; never store raw dialogue
-- **Navigation**: Overview → Modes → Execution Flow → Profile → Signal Guide → Scoring → Report → Privacy → Rights → References
+- **做什么**: 观察用户行为 → 记录信号 → 构建 MBTI + Big Five 画像 → 按需生成双框架 HTML 报告
+- **何时触发**: 用户提到 MBTI/人格/Big Five 类话题时自动加载；报告需用户明确请求
+- **画像文件**: `$SKILL_DIR/mbti-profile.json`（MBTI 4 维度 + Big5 5 维度，0-100 分数，每维度观察记录）
+- **报告生成**: `python scripts/generate_report.py` → 保存到用户指定的路径（默认桌面/mbti-report.html）
+- **输出路径**: 首次生成报告时询问用户保存目录，存入画像的 `metadata.report_output_dir`
+- **隐私**: 首次观察会一行告知；用户可随时要求查看或删除；不存原始对话
+- **结构**: 概述 → 工作模式 → 执行流程 → 画像管理 → 信号观察 → 评分 → 功能分析 → 报告 → 隐私 → 用户权利 → 参考
 
-> `$SKILL_DIR` = Hermes skills path: `$HERMES_HOME/skills/self-diagnosis/dynamic-mbti-assessment/`
-> `$OUTPUT_DIR` = `D:\hermes_files\{date}\` (date = YYYY-MM-DD)
+> `$SKILL_DIR` = Hermes skill 安装路径：`$HERMES_HOME/skills/self-diagnosis/dynamic-mbti-assessment/`
 
-## Overview
+## 概述
 
-Conduct dual-framework personality assessment by passively observing behavioral signals in daily user communication. Build and maintain persistent profiles for both **MBTI** (4 dimensions, 16 type labels) and **Big Five OCEAN** (5 dimensions, continuous scores), and generate a self-contained HTML visual report with dual radar charts when the user explicitly requests their personality analysis.
+通过日常对话中被动观察行为信号，构建和持续维护**双框架**人格画像。同时支持 **MBTI**（4 维度，16 类型标签）和 **Big Five OCEAN**（5 维度连续分数），并在用户明确请求时生成包含双雷达图的自包含 HTML 视觉报告。
 
-**Why both frameworks?** MBTI provides intuitive type labels for self-understanding and social sharing; Big Five provides scientifically validated dimensional scores with better predictive validity. The Big Five's Neuroticism dimension captures emotional stability — a critical behavioral factor that MBTI entirely misses. The dual framework uses the **same behavioral observations** to populate both models, with cross-mapping for shared dimensions and dedicated signals for Big Five-only dimensions.
+**为什么双框架？** MBTI 提供直观的类型标签便于自我理解和社交分享；Big Five 提供科学验证的维度分数和更好的预测效度。Big Five 的神经质维度捕捉了情绪稳定性——这是 MBTI 完全缺失的关键行为维度。双框架使用**同一组行为观察**来填充两个模型，共享维度跨映射，Big Five 独有的维度有专属信号。
 
-This skill operates in two modes: passive observation (silently recording behavioral signals without interrupting conversation) and active reporting (generating dual-framework visual HTML reports upon user request).
+本 skill 有两种工作模式：被动观察（静默记录行为信号，不打断对话）和主动报告（用户请求时生成双框架 HTML 视觉报告）。
 
-## Operating Modes
+## 工作模式
 
-### Passive Observation Mode (Default)
+### 被动观察（默认模式）
 
 Observe user communication patterns during daily conversations and silently record behavioral signals to the dual-framework profile. Do not mention personality analysis or interrupt normal conversation flow — except for the **first-time notification** (see §User Rights & Checkpoints below).
 
@@ -52,7 +51,7 @@ Implement passive observation through two primary trigger layers:
 
 **What counts as a "substantive conversation"**: A conversation where the user expresses preferences, makes decisions, explains reasoning, describes their work habits, or discusses personal interests. Brief one-line commands or purely factual exchanges do NOT count as substantive.
 
-### Active Report Mode (User Triggered)
+### 主动报告（用户触发）
 
 When the user explicitly requests their personality analysis (e.g., "看看我的 MBTI", "Big Five 报告", "生成人格画像"), generate a dual-framework visual HTML report and present it to the user.
 
@@ -61,11 +60,11 @@ When the user explicitly requests their personality analysis (e.g., "看看我�
 3. Provide the report file path and a brief text summary in the conversation
 4. Summary includes: MBTI type + Big Five profile pattern, confidence, key behavioral evidence
 
-## Execution Flow (操作流程)
+## 执行流程
 
 When this skill is loaded, follow the specific execution steps below depending on the trigger scenario.
 
-### Flow A: Skill Loaded via Description Match (Layer 1)
+### Flow A：被动触发
 
 When the skill is loaded because the user mentioned personality topics:
 
@@ -85,7 +84,7 @@ When the skill is loaded because the user mentioned personality topics:
 8. **If MBTI type changed**: Execute Type Change Acknowledgment checkpoint (§User Rights & Checkpoints, item 2) — use `clarify` to explicitly notify and confirm with the user
 9. **If milestone reached** (total_observations hits 10, 30, or 50): Execute Milestone checkpoint per §User Rights & Checkpoints
 
-### Flow B: User Requests Personality Report
+### Flow B：用户请求报告
 
 When the user explicitly asks for their personality analysis:
 
@@ -97,7 +96,7 @@ When the user explicitly asks for their personality analysis:
 3. **Provide** the file path and a text summary: MBTI type + confidence, Big Five profile pattern + confidence, cross-framework consistency, key behavioral evidence
 4. **If first report**: include the disclaimer (see §User Rights & Checkpoints)
 
-### Flow C: User Requests Opt-Out
+### Flow C：用户要求退出
 
 When the user wants to stop personality tracking or delete data:
 
@@ -107,7 +106,7 @@ When the user wants to stop personality tracking or delete data:
 4. **If confirmed**: Delete profile and report via `terminal("rm ...")`. Reply: "已清理所有人格数据。"
 5. **If not confirmed**: Keep files, do not record this interaction
 
-### Flow D: User Requests Quick Data View
+### Flow D：用户查看数据快照
 
 When the user asks to see their data without a full report:
 
@@ -115,13 +114,13 @@ When the user asks to see their data without a full report:
 2. **Provide** a text summary: MBTI type, Big Five profile pattern (5 dimension level names), confidence for both, each dimension's score
 3. **Remind** the user: "可随时要求生成完整HTML报告或删除所有人格数据。"
 
-## Profile Management
+## 画像管理
 
-### Profile File
+### 画像文件
 
 The dual-framework profile is stored at `$SKILL_DIR/mbti-profile.json`. This file persists across sessions and accumulates observations over time.
 
-### Initial Profile Creation
+### 初始画像创建
 
 If the profile file does not exist, create it with the following structure:
 
@@ -167,7 +166,7 @@ If the profile file does not exist, create it with the following structure:
 }
 ```
 
-### Observation Format (MBTI Dimensions)
+### 观察记录格式（MBTI 维度）
 
 Each observation in MBTI dimension arrays follows this structure:
 
@@ -191,7 +190,7 @@ Each observation in MBTI dimension arrays follows this structure:
 - `weight`: 1 (weak/subtle), 2 (medium/clear pattern), 3 (strong/explicit preference).
 - `context`: Brief situational description (1-2 sentences). Write in Chinese. No raw dialogue.
 
-### Observation Format (Big Five Dimensions)
+### 观察记录格式（Big Five 维度）
 
 Each observation in Big Five dimension arrays follows the same structure, with Big Five-specific fields:
 
@@ -213,7 +212,7 @@ Each observation in Big Five dimension arrays follows the same structure, with B
 - `mapped_from_mbti`: (optional) If this observation was cross-mapped from an MBTI signal, indicates which MBTI dimension it originated from. Signals unique to Big Five (especially Neuroticism) do NOT have this field.
 - **Partial mappings**: For T/F → A partial mappings, use `weight: max(1, original_weight - 1)` (reduce by 1, minimum 1). This reflects the imperfect mapping strength.
 
-### Cross-Framework Mapping Rules
+### 跨框架映射规则
 
 When recording an observation:
 
@@ -225,7 +224,7 @@ When recording an observation:
 
 4. **Framework-unique** (Neuroticism → N): Record ONLY in Big5. No MBTI equivalent.
 
-### Function-Level Observation (Deep Analysis)
+### 功能级观察（深度分析）
 
 In addition to dimension-level observations, track the underlying **cognitive function** behind each signal. This is what moves the analysis from surface type-labeling to genuine psychological insight.
 
@@ -259,7 +258,7 @@ In addition to dimension-level observations, track the underlying **cognitive fu
 
 **Minimum function tracking**: Even with limited data, track the user's likely perceiving axis (Ni-Se or Ne-Si) and judging axis (Ti-Fe or Fi-Te). This alone separates surface type from functional type.
 
-### Compound Pattern Recognition (Advanced)
+### 复合模式识别（进阶）
 
 Beyond individual signals, detect **compound patterns** — combinations of signals that together reveal the user's function stack, axes, and development stage.
 
@@ -277,28 +276,28 @@ Beyond individual signals, detect **compound patterns** — combinations of sign
 
 **When to record compound patterns**: Only when you have observed ≥3 signal instances across ≥2 separate conversation topics. Compound patterns require robust data.
 
-### Observation Content Examples (示例)
+### 观察示例
 
-**Example 1 — Dual-mapped signal (strong mapping)**:
+**例子 1 — 强映射信号**：
 User says: "我比较喜欢先搞清楚原理再动手，直接照步骤做总感觉心里不踏实。"
 → MBTI: `{ "id": "obs_003", "date": "2026-07-07", "signal": "偏好先理解原理再行动，对纯步骤式操作感到不安", "dimension": "SN", "pole": "N", "weight": 3, "context": "讨论学习方法时明确表示偏好理论先行" }`
 → Big5: `{ "id": "obs_003", "date": "2026-07-07", "signal": "偏好先理解原理再行动，对纯步骤式操作感到不安", "dimension": "O", "pole": "high", "weight": 3, "context": "讨论学习方法时明确表示偏好理论先行", "mapped_from_mbti": "SN" }`
 
-**Example 2 — Dual-mapped signal (moderate mapping)**:
+**例子 2 — 中等映射信号**：
 User provides numbered step-by-step plans consistently.
 → MBTI: `{ "id": "obs_007", "date": "2026-07-07", "signal": "习惯提供有序号的步骤化计划，倾向结构化组织任务", "dimension": "JP", "pole": "J", "weight": 2, "context": "在多个项目讨论中均以步骤列表形式呈现方案" }`
 → Big5: `{ "id": "obs_007", "date": "2026-07-07", "signal": "习惯提供有序号的步骤化计划，倾向结构化组织任务", "dimension": "C", "pole": "high", "weight": 2, "context": "在多个项目讨论中均以步骤列表形式呈现方案", "mapped_from_mbti": "JP" }`
 
-**Example 3 — Partial mapping (T/F → A)**:
+**例子 3 — 弱映射（T/F → A）**：
 User says: "直接说问题在哪，别绕弯子，效率最重要。" This is T (direct, blunt) AND low A (competitive, blunt communication).
 → MBTI: `{ "id": "obs_010", "date": "2026-07-07", "signal": "偏好直接指出问题，重视效率高于措辞委婉", "dimension": "TF", "pole": "T", "weight": 2, "context": "反馈风格讨论中明确表示偏好直接表达" }`
 → Big5: `{ "id": "obs_010", "date": "2026-07-07", "signal": "偏好直接指出问题，重视效率高于措辞委婉", "dimension": "A", "pole": "low", "weight": 1, "context": "反馈风格讨论中明确表示偏好直接表达", "mapped_from_mbti": "TF" }` (weight reduced from 2→1 due to partial mapping)
 
-**Example 4 — Big5-only signal (Neuroticism)**:
+**例子 4 — Big5 独有信号（神经质）**：
 User frequently expresses self-doubt: "我不确定这样做对不对，感觉随时可能出错。"
 → Big5 only: `{ "id": "obs_015", "date": "2026-07-07", "signal": "频繁表达不确定和自我怀疑，对结果缺乏信心", "dimension": "N", "pole": "high", "weight": 2, "context": "项目执行中多次表达对自身判断的不确定" }` (No MBTI entry — Neuroticism has no MBTI equivalent)
 
-### Profile Update Workflow
+### 画像更新流程
 
 1. Read the current profile JSON from `$SKILL_DIR/mbti-profile.json`
 2. Append new observation(s) to the appropriate dimension's `observations` array in the relevant framework section(s)
@@ -311,7 +310,7 @@ User frequently expresses self-doubt: "我不确定这样做对不对，感觉�
 6. Update `metadata.last_updated` and `metadata.total_observations`
 7. Write the updated profile back to `$SKILL_DIR/mbti-profile.json`
 
-### Assessment History Recording
+### 评估历史记录
 
 When `mbti.current_type` changes, record the change in `assessment_history`:
 
@@ -323,7 +322,7 @@ When `mbti.current_type` changes, record the change in `assessment_history`:
 }
 ```
 
-### Profile Version Migration
+### 画像版本迁移
 
 If the profile file has `version: "1.0"` (old single-framework format), migrate it to `version: "2.0"` (dual-framework) by:
 
@@ -333,11 +332,11 @@ If the profile file has `version: "1.0"` (old single-framework format), migrate 
 4. Re-mapping existing MBTI observations into corresponding Big5 dimension arrays (using cross-mapping rules above)
 5. Updating `metadata.version` to `"2.0"`
 
-## Signal Observation Guide
+## 行为信号观察指南
 
-### What to Observe
+### 观察什么
 
-Observe user communication patterns across five behavioral categories (4 MBTI + 1 Big5-only):
+观察以下五类行为模式（4 类 MBTI + 1 类 Big5 独有）：
 
 1. **Communication style**: How the user phrases requests, responds to suggestions, structures messages
 2. **Task approach**: How the user organizes work, manages projects, approaches problem-solving
@@ -345,14 +344,14 @@ Observe user communication patterns across five behavioral categories (4 MBTI + 
 4. **Information processing**: How the user absorbs, analyzes, applies information
 5. **Emotional expression** (Big5-only): How the user handles stress, expresses confidence/anxiety, responds to setbacks
 
-### MBTI Dimension Signals
+### MBTI 维度信号
 
 - **E/I**: Message length/directness, topic initiation, social references, thinking-aloud vs. think-then-share → ALSO maps to Big5 Extraversion
 - **S/N**: Detail vs. pattern focus, practical vs. theoretical questions, step-by-step vs. leap thinking → ALSO maps to Big5 Openness
 - **T/F**: Logic vs. values in decisions, direct vs. diplomatic feedback, task vs. relationship priority → PARTIALLY maps to Big5 Agreeableness (only cooperation/trust signals)
 - **J/P**: Planning vs. spontaneity, deadline orientation, closure vs. exploration seeking → ALSO maps to Big5 Conscientiousness
 
-### Cognitive Function Signals (Deep Layer)
+### 认知功能信号（深度层）
 
 Beyond surface dimensions, identify the specific cognitive function at work:
 
@@ -367,7 +366,7 @@ Beyond surface dimensions, identify the specific cognitive function at work:
 
 **Key rule**: Always prefer function-level tracking when the signal is clear enough. A function observation carries more analytical weight than a surface dimension observation because it distinguishes mechanism from label.
 
-### Compound Pattern Detection (Stack Level)
+### 复合模式检测（堆栈级）
 
 When multiple signals across dimensions are combined, determine the likely function stack:
 
@@ -378,12 +377,12 @@ When multiple signals across dimensions are combined, determine the likely funct
 
 See `references/compound-signals.md` for full compound pattern matching logic.
 
-### Big Five-Only Signals (Neuroticism)
+### Big Five 独有信号（神经质）
 
 - **high N**: Frequent worry/anxiety, self-doubt language, urgency escalation, frustration at setbacks, over-preparation, requests for reassurance
 - **low N**: Calm under pressure, confident statements, quick recovery from setbacks, minimal need for validation, decisive under uncertainty
 
-### When to Record
+### 何时记录
 
 Record a signal only when:
 - The same behavioral pattern appears **at least twice** across different interactions
@@ -393,7 +392,7 @@ Record a signal only when:
 
 Do NOT record when: one-off occurrence, externally constrained behavior, subjective impression, ambiguous fit.
 
-### Signal Detection Heuristics (信号识别启发式)
+### 信号检测启发式
 
 Use these concrete patterns to identify signals during passive observation. When you notice any of these patterns in user messages, consider recording an observation:
 
@@ -417,7 +416,7 @@ Use these concrete patterns to identify signals during passive observation. When
 - "high N" signal: User says "不确定/担心/焦虑"; asks for reassurance ("这样对吗？"); escalates urgency ("尽快", "紧急"); shows frustration at unexpected changes
 - "low N" signal: User says "没问题/不用担心"; stays calm when things go wrong; makes confident decisions with incomplete info; rarely seeks external validation
 
-### Recording Principles
+### 记录原则
 
 - Record **behavior summaries**, not raw conversation content
 - For cross-mapped signals, record in BOTH frameworks using the same observation ID
@@ -425,9 +424,9 @@ Use these concrete patterns to identify signals during passive observation. When
 - **Accept conflicting signals** — record faithfully; scoring handles conflicts by lowering confidence
 - Write `signal` and `context` fields in Chinese
 
-## Scoring and Type Determination
+## 评分与类型确定
 
-### MBTI Scoring (same as before)
+### MBTI 评分
 
 For each MBTI dimension:
 - `sum_first` = total weight of observations supporting `pole_first`
@@ -436,7 +435,7 @@ For each MBTI dimension:
 - If `total == 0`: `score = 50`, `confidence = 0.0`
 - If `total > 0`: `score = round(sum_first / total * 100)` (0-100, 50 = balanced)
 
-### Big Five Scoring
+### Big Five 评分
 
 For each Big Five dimension:
 - `sum_high` = total weight of observations supporting `pole_first` ("high")
@@ -445,26 +444,26 @@ For each Big Five dimension:
 - If `total == 0`: `score = 50`, `confidence = 0.0`
 - If `total > 0`: `score = round(sum_high / total * 100)` (0-100, high level > 65, medium 35-65, low < 35)
 
-### Confidence Calculation (same for both frameworks)
+### 置信度计算（双框架通用）
 
 - `data_confidence = min(total / 15, 1.0)` — 15 weight points for full data confidence
 - `clarity = abs(score - 50) / 50` — deviation from balance
 - `confidence = data_confidence * (0.5 + 0.5 * clarity)`
 
-### MBTI Type Determination
+### MBTI 类型确定
 
 - For each dimension: if `score > 50`, select `pole_first`; if `score < 50`, select `pole_second`; if `score == 50`, select `pole_first` (tie-breaker)
 - If any dimension has zero observations, mark that position as `?`
 - `type_confidence` = average confidence across all 4 dimensions (0 if any dimension is undetermined)
 
-### Big Five Profile Interpretation
+### Big Five 画像解读
 
 Big Five does NOT produce discrete "types". Instead, describe the profile as a combination of dimension levels:
 - For each dimension: score > 65 = "高{label_cn}" (e.g., 高开放性), 35-65 = "中等{label_cn}", < 35 = "低{label_cn}"
 - Profile pattern = concatenation of 5 dimension levels (e.g., "高开放性 · 高尽责性 · 低外倾性 · 低宜人性 · 低神经质")
 - `profile_confidence` = average confidence across all 5 dimensions (0 if any dimension has no observations)
 
-### Cross-Framework Consistency Check
+### 跨框架一致性检查
 
 When both frameworks have sufficient data, check consistency:
 
@@ -472,16 +471,14 @@ When both frameworks have sufficient data, check consistency:
 - **Divergent**: MBTI T preference but Big5 medium Agreeableness → this is expected (partial mapping), not an error. Note it as "部分映射维度差异" in the report summary
 - **Complementary**: Neuroticism signals add information MBTI cannot capture → this is a key value of dual framework
 
-## Function Stack Analysis (Function-Level Depth)
+## 功能堆栈分析（功能级深度）
 
-### Purpose
-
-Move beyond surface label (INTJ) to understand the actual cognitive mechanism driving behavior:
+### 目的
 - Which functions does the user actually express?
 - What is their likely dominant → auxiliary → tertiary → inferior stack?
 - How developed is each function?
 
-### Function Score Tracking
+### 功能得分追踪
 
 When function observations exist, track scores for each of the 8 functions:
 
@@ -500,7 +497,7 @@ When function observations exist, track scores for each of the 8 functions:
 
 **Scoring**: Each function's score = weighted average of all its observations (higher = more expressed). Functions with zero observations = unobserved, not undeveloped.
 
-### Function Stack Inference
+### 功能堆栈推断
 
 Cross-reference the observed functions to infer the likely type's function stack:
 
@@ -511,14 +508,14 @@ Cross-reference the observed functions to infer the likely type's function stack
 
 **Rule of thumb**: The dominant-auxiliary pair defines the type. INTJ = Ni-Te (perceiving dom + judging aux). INFJ = Ni-Fe (perceiving dom + judging aux). Same dominant, different auxiliary → different type entirely.
 
-### When Function Data Is Insufficient
+### 功能数据不足时
 
 If fewer than 5 function observations exist across all 8 functions, fall back to:
 - Surface MBTI type (from dimension scores) as the tentative type
 - Note the low function data in the report
 - Flag that the function-stack analysis is speculative
 
-### Function Axis Analysis
+### 功能轴分析
 
 Once the perceiving axis (Ni-Se or Ne-Si) and judging axis (Ti-Fe or Fi-Te) are determined, analyze axis dynamics:
 
@@ -526,13 +523,13 @@ Once the perceiving axis (Ni-Se or Ne-Si) and judging axis (Ti-Fe or Fi-Te) are 
 - **Tilted axis**: One side dominates → user over-relies on one mode. E.g., strong Ni, weak Se → may need to develop the other side.
 - **Axis conflict**: When a user's preferred perceiving axis and judging axis belong to different type families → less common, but indicates genuine personality complexity.
 
-## Grip Stress and Shadow Analysis
+## 压力反应与阴影分析
 
-### Purpose
+### 目的
 
-Detect when the user's behavior deviates from their established pattern, indicating stress, fatigue, or shadow function emergence.
+检测用户行为偏离其已建立模式的情况——标志着压力、疲劳或阴影功能的出现。
 
-### Grip Stress Detection
+### 劣等功能掌控检测
 
 When the user shows behavior that is the OPPOSITE of their established function stack, flag it as potential grip stress:
 
@@ -552,7 +549,7 @@ When the user shows behavior that is the OPPOSITE of their established function 
 2. Add a `grip` marker to the profile's function analysis section
 3. Do NOT change the user's type based on grip behavior — grip is temporary stress response, not a type change
 
-### Shadow Type Recognition
+### 阴影类型识别
 
 The shadow type (opposite type's stack) emerges when the user is exhausted, in unfamiliar territory, or forced into unnatural roles.
 
@@ -561,13 +558,13 @@ The shadow type (opposite type's stack) emerges when the user is exhausted, in u
 
 **When to flag shadow**: Only after 3+ uncharacteristic behaviors in a short period, AND the user explicitly mentions stress, fatigue, or being out of their element.
 
-## Type Development Analysis
+## 类型发展分析
 
-### Purpose
+### 目的
 
-The same type at age 22 and age 50 expresses differently. The dominant function comes online in childhood, auxiliary in 20s, tertiary in 30s-40s, inferior in 40s+.
+同一类型在 22 岁和 50 岁的表现不同。主导功能在童年期上线，辅助在 20s，第三在 30-40s，劣等 40s+。
 
-### Development Stage Detection
+### 发展阶段检测
 
 | Stage | Signal | Likely Development Phase |
 |-------|--------|--------------------------|
@@ -588,13 +585,13 @@ The same type at age 22 and age 50 expresses differently. The dominant function 
 
 **Caveat**: Development stage analysis should NOT be used to estimate the user's age. Only describe the observed function maturity.
 
-## Integrated Dual-Framework Synthesis
+## 双框架整合分析
 
-### Purpose
+### 目的
 
-The deepest insight comes from combining MBTI functions + Big Five scores into a SINGLE analysis, not presenting them as separate profiles.
+最深层的洞察来自将 MBTI 功能 + Big Five 分数合并为**单一分析**，而非呈现两个分离的画像。
 
-### Synthesis Questions
+### 整合分析问题框架
 
 For each dimension cluster, ask:
 
@@ -608,7 +605,7 @@ For each dimension cluster, ask:
 
 5. **N + grip vulnerability**: High N + Ni-dom → Se grip risk (thrill-seeking under stress). High N + Fe-dom → Ti grip risk (cold withdrawal). Low N + any → resilient, regardless of function stack.
 
-### Synthesis Output Format
+### 整合输出格式
 
 When generating an integrated analysis, structure it as:
 
@@ -619,16 +616,16 @@ When generating an integrated analysis, structure it as:
 **Development Signal**: {observed function maturity} + {what to watch for next}
 **Irreducible Tension**: {the fundamental axis tension the user lives with} — this is the most personally useful insight
 
-## Report Generation
+## 报告生成
 
-### Trigger Conditions
+### 触发条件
 
 Generate an HTML report when the user explicitly requests:
 - "看看我的 MBTI" / "Big Five 报告" / "生成人格画像" / "人格测评结果"
 - `/dynamic-mbti-assessment` command
 - Any request for personality analysis output
 
-### Generation Command
+### 生成命令
 
 ```bash
 python $SKILL_DIR/scripts/generate_report.py
@@ -636,7 +633,7 @@ python $SKILL_DIR/scripts/generate_report.py
 
 Output goes to `D:\\hermes_files\\{date}\\mbti-report.html` automatically.
 
-### Output
+### 输出内容
 
 The script generates a self-contained HTML file with:
 - **Dual radar charts**: MBTI 4-axis diamond + Big Five 5-axis pentagon (inline SVG)
@@ -669,7 +666,7 @@ The script generates a self-contained HTML file with:
 | 脚本执行失败 | 回退到纯文本摘要 | 提示用户查看 profile JSON |
 | 某维度观察 > 30 条 | 只取最近 20 条参与计分 | 数据不丢，只影响计分窗口 |
 
-## Privacy Considerations
+## 隐私注意事项
 
 - Record only **behavioral signal summaries**, never raw dialogue content
 - The `signal` and `context` fields describe behavioral patterns, not conversation transcripts
@@ -693,11 +690,11 @@ The script generates a self-contained HTML file with:
 - Infer emotional states for Neuroticism — record observable language only (urgency, self-doubt)
 - Auto-run the report generation script — wait for explicit user request
 
-## User Rights & Checkpoints
+## 用户权利与检查点
 
 This skill collects behavioral data passively. The following checkpoints protect user autonomy:
 
-### 1. First Observation Notification (一次告知)
+### 1. 首次观察告知
 
 When recording the **very first observation** (profile has `total_observations == 0` before this update), append a one-line notice:
 
@@ -705,7 +702,7 @@ When recording the **very first observation** (profile has `total_observations =
 
 This notice appears **only once**. All subsequent observations are silent.
 
-### 2. Type Change Acknowledgment (类型变更确认)
+### 2. 类型变更确认
 
 When `mbti.current_type` changes (any letter flips), **use `clarify`** to explicitly notify and confirm:
 
@@ -720,13 +717,13 @@ Present 3 options: "继续观察，接受新类型" / "保持旧类型，暂不�
 - **30 observations total**: "人格画像数据已较为丰富（30条观察），是否要生成完整的双框架HTML报告？"
 - **50 observations total**: Offer a comprehensive review with type stability analysis
 
-### 3. First Report Disclaimer (首次报告提示)
+### 3. 首次报告提示
 
 When generating the **first ever** HTML report, include:
 
 > "此评估基于日常沟通中的行为信号观察，非临床心理学诊断。MBTI框架科学验证较弱，Big Five(OCEAN)框架基于因素分析并有更强的预测效度。结果仅供自我认知参考，随交互积累会持续演化。"
 
-### 4. Opt-Out Procedure (退出机制)
+### 4. 退出机制
 
 When the user requests to stop personality tracking:
 
@@ -737,13 +734,13 @@ When the user requests to stop personality tracking:
 5. **If not confirmed**: Keep data, do not record this interaction
 6. **After opt-out**: Do not record further observations unless user re-engages
 
-### 5. Data Access (数据查看)
+### 5. 数据查看
 
 When the user asks to see their data without a full report:
 - Read the profile JSON and provide brief text summary (MBTI type, Big5 profile pattern, confidence, dimension scores)
 - Always remind user they can request deletion at any time
 
-## References
+## 参考文件
 
 - `references/regression-log.md` — Known issues and fixes (radar label overlap, import compat, output path)
 - `references/mbti-framework.md` — MBTI four-dimension framework with detailed explanations, assessment philosophy, and cross-framework mapping

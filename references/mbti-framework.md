@@ -1,14 +1,14 @@
 # MBTI Framework Reference
 
-## Overview
+## 概述
 
 The Myers-Briggs Type Indicator (MBTI) is a personality framework based on Carl Jung's theory of psychological types. It classifies individuals along four dichotomous dimensions, producing 16 distinct personality types.
 
-## Four Dimensions
+## 四个维度
 
-### E/I — Extraversion vs. Introversion (Energy Direction)
+### E/I — 外倾 vs 内倾（能量方向）
 
-**Core question**: Where does the individual direct their energy and attention?
+**核心问题**: Where does the individual direct their energy and attention?
 
 | Pole | Extraversion (E) | Introversion (I) |
 |------|------------------|-------------------|
@@ -18,11 +18,11 @@ The Myers-Briggs Type Indicator (MBTI) is a personality framework based on Carl 
 | Communication | Talks first, thinks later; expressive | Thinks first, talks later; measured |
 | Recharge mechanism | Interaction and activity | Quiet reflection and alone time |
 
-**Key insight**: This dimension is about energy, not social skill. Introverts can be socially adept; extraverts can enjoy quiet time. The distinction is what restores their energy and where their attention naturally flows.
+**关键洞察**: This dimension is about energy, not social skill. Introverts can be socially adept; extraverts can enjoy quiet time. The distinction is what restores their energy and where their attention naturally flows.
 
-### S/N — Sensing vs. Intuition (Information Gathering)
+### S/N — 实感 vs 直觉（信息收集）
 
-**Core question**: How does the individual perceive and process information?
+**核心问题**: How does the individual perceive and process information?
 
 | Pole | Sensing (S) | Intuition (N) |
 |------|-------------|---------------|
@@ -33,11 +33,11 @@ The Myers-Briggs Type Indicator (MBTI) is a personality framework based on Carl 
 | Communication | Precise, factual, descriptive | Figurative, conceptual, speculative |
 | Question tendency | "What is?" "How does it work?" | "What could be?" "Why does this matter?" |
 
-**Key insight**: Sensing types notice what is; intuitive types imagine what could be. Both are valid information-gathering approaches, but they attend to different aspects of reality.
+**关键洞察**: Sensing types notice what is; intuitive types imagine what could be. Both are valid information-gathering approaches, but they attend to different aspects of reality.
 
-### T/F — Thinking vs. Feeling (Decision Making)
+### T/F — 思考 vs 情感（决策方式）
 
-**Core question**: How does the individual make decisions and evaluate options?
+**核心问题**: How does the individual make decisions and evaluate options?
 
 | Pole | Thinking (T) | Feeling (F) |
 |------|-------------|-------------|
@@ -48,11 +48,11 @@ The Myers-Briggs Type Indicator (MBTI) is a personality framework based on Carl 
 | Conflict approach | Addresses issues head-on, detaches from emotion | Seeks consensus, considers emotional impact |
 | Strength | Impersonal analysis, systematic reasoning | Empathic understanding, situational judgment |
 
-**Key insight**: Thinking does not mean "smart" and Feeling does not mean "emotional." Both are rational decision-making processes — Thinking applies logical principles, while Feeling applies values-based principles. Feeling types make decisions with the same deliberation as Thinking types, but through a different lens.
+**关键洞察**: Thinking does not mean "smart" and Feeling does not mean "emotional." Both are rational decision-making processes — Thinking applies logical principles, while Feeling applies values-based principles. Feeling types make decisions with the same deliberation as Thinking types, but through a different lens.
 
-### J/P — Judging vs. Perceiving (Lifestyle Orientation)
+### J/P — 判断 vs 感知（生活方式）
 
-**Core question**: How does the individual organize their external life and approach tasks?
+**核心问题**: How does the individual organize their external life and approach tasks?
 
 | Pole | Judging (J) | Perceiving (P) |
 |------|-------------|---------------|
@@ -63,9 +63,9 @@ The Myers-Briggs Type Indicator (MBTI) is a personality framework based on Carl 
 | Decision process | Makes decisions to reduce uncertainty | Gathers information to expand possibilities |
 | Adaptation | Adjusts plans only when necessary | Adjusts plans fluidly as circumstances change |
 
-**Key insight**: Judging does not mean "judgmental" and Perceiving does not mean "perceptive." Judging types want the world organized; Perceiving types want the world experienced. This dimension affects how people approach daily life, not how they morally evaluate others.
+**关键洞察**: Judging does not mean "judgmental" and Perceiving does not mean "perceptive." Judging types want the world organized; Perceiving types want the world experienced. This dimension affects how people approach daily life, not how they morally evaluate others.
 
-## Dimension Interactions
+## 维度交互
 
 The four dimensions interact to produce unique personality patterns. Key interaction principles:
 
@@ -74,9 +74,9 @@ The four dimensions interact to produce unique personality patterns. Key interac
 3. **Dimension tension**: Conflicting dimensions (e.g., strong N with strong J) create internal dynamics that drive growth or stress.
 4. **Development trajectory**: Underdeveloped dimensions tend to emerge more clearly over time and with life experience.
 
-## Assessment Philosophy for Dynamic MBTI
+## 动态MBTI评估哲学
 
-### Why Dynamic Assessment?
+### 为什么动态评估？
 
 Traditional MBTI relies on self-report questionnaires, which suffer from:
 - **Self-perception bias**: People answer based on their ideal self, not actual behavior
@@ -88,7 +88,7 @@ Dynamic MBTI assessment through behavioral observation addresses these limitatio
 - Accumulating data across diverse contexts and time periods
 - Updating the profile as new evidence emerges, reflecting genuine development
 
-### Confidence and Uncertainty
+### 置信度与不确定性
 
 MBTI dimensions are tendencies, not absolutes. Many people fall near the middle of a dimension. The dynamic assessment system:
 
@@ -97,7 +97,7 @@ MBTI dimensions are tendencies, not absolutes. Many people fall near the middle 
 - Treats near-middle scores as genuinely ambiguous, not as measurement errors
 - Updates the profile continuously, allowing type shifts when evidence warrants
 
-### Limitations
+### 局限性
 
 - **Observation window**: The AI only observes digital communication, not full behavior
 - **Context bias**: Work-related conversations may emphasize different traits than personal ones
@@ -105,7 +105,7 @@ MBTI dimensions are tendencies, not absolutes. Many people fall near the middle 
 - **Self-selection**: Users who seek AI tools may skew toward certain MBTI types
 - **Not clinical**: This assessment is for self-insight and communication optimization, not psychological diagnosis
 
-## MBTI-Big Five Cross-Framework Mapping
+## MBTI-Big Five 跨框架映射
 
 This skill now supports dual framework assessment (MBTI + Big Five OCEAN). The mapping between frameworks is as follows:
 

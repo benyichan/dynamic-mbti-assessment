@@ -1,6 +1,6 @@
-# Behavioral Signal Taxonomy — Dual Framework (MBTI + Big Five)
+# 行为信号分类表 — 双框架 (MBTI + Big Five)
 
-## Quick Lookup Index (速查索引)
+## 速查索引
 
 | If user does this... | Likely dimension | Likely pole | Big5 mapping |
 |----------------------|-----------------|------------|-------------|
@@ -17,7 +17,7 @@
 
 Use this table for rapid signal identification. For full signal details and weights, consult the dimension-specific sections below.
 
-## Weight Definitions
+## 权重定义
 
 | Weight | Level | Criteria |
 |--------|-------|----------|
@@ -25,7 +25,7 @@ Use this table for rapid signal identification. For full signal details and weig
 | 2 | Medium | Clear behavioral pattern, corroborated from multiple angles |
 | 3 | Strong | Highly definitive preference expression, repeatedly observed or explicitly stated by the user |
 
-## General Observation Principles
+## 通用观察原则
 
 1. **Observe patterns, not isolated events**: A single instance rarely qualifies as a signal. Look for recurring tendencies.
 2. **Record behavior summaries, not raw dialogue**: The `signal` field describes the behavioral pattern; the `context` field provides brief situational context (1-2 sentences). Never store verbatim conversation text.
@@ -37,11 +37,11 @@ Use this table for rapid signal identification. For full signal details and weig
 
 ---
 
-## E/I — Extraversion / Introversion ↔ Extraversion (E)
+## E/I — 外倾 / 内倾 ↔ 外倾性 Extraversion (E)
 
-**Mapping**: Strong (near 1:1). E pole → high Extraversion; I pole → low Extraversion.
+**映射**: 强映射（近1:1）。E极→高Extraversion；I极→低Extraversion。
 
-### Communication Style Signals
+### 沟通风格信号
 
 | Pole | Weight | Signal Description | Big Five Mapping | Example Context |
 |------|--------|--------------------|-----------------|-----------------|
@@ -54,7 +54,7 @@ Use this table for rapid signal identification. For full signal details and weig
 | I | 1 | Rarely initiates topics; more responsive than proactive | low E | User mostly responds to prompts rather than starting new threads |
 | I | 1 | Takes time to provide comprehensive, thorough responses | low E | User delivers detailed, well-thought-out answers after deliberation |
 
-### Task Approach Signals
+### 任务执行信号
 
 | Pole | Weight | Signal Description | Big Five Mapping | Example Context |
 |------|--------|--------------------|-----------------|-----------------|
@@ -64,7 +64,7 @@ Use this table for rapid signal identification. For full signal details and weig
 | I | 2 | Develops plans internally before sharing | low E | User presents well-formed solutions rather than work-in-progress |
 | I | 1 | Focuses deeply on one task at a time | low E | User prefers sequential, focused work over multitasking |
 
-### Decision-Making Signals
+### 决策信号
 
 | Pole | Weight | Signal Description | Big Five Mapping | Example Context |
 |------|--------|--------------------|-----------------|-----------------|
@@ -75,11 +75,11 @@ Use this table for rapid signal identification. For full signal details and weig
 
 ---
 
-## S/N — Sensing / Intuition ↔ Openness (O)
+## S/N — 实感 / 直觉 ↔ 开放性 Openness (O)
 
-**Mapping**: Strong. N pole → high Openness; S pole → low Openness.
+**映射**: 强映射。N极→高Openness；S极→低Openness。
 
-### Information Processing Signals
+### 信息处理信号
 
 | Pole | Weight | Signal Description | Big Five Mapping | Example Context |
 |------|--------|--------------------|-----------------|-----------------|
@@ -92,7 +92,7 @@ Use this table for rapid signal identification. For full signal details and weig
 | N | 1 | Cross-domain connections: links seemingly unrelated information | high O | User draws parallels from different fields or experiences |
 | N | 1 | Future-oriented thinking; speculates about implications | high O | User frequently asks "what if", "what could happen next" |
 
-### Communication Style Signals
+### 沟通风格信号
 
 | Pole | Weight | Signal Description | Big Five Mapping | Example Context |
 |------|--------|--------------------|-----------------|-----------------|
@@ -101,7 +101,7 @@ Use this table for rapid signal identification. For full signal details and weig
 | N | 2 | Asks "why" and "what if" questions | high O | User explores meaning, purpose, and hypothetical scenarios |
 | N | 1 | Imaginative, figurative language | high O | User uses creative expressions and conceptual language |
 
-### Task Approach Signals
+### 任务执行信号
 
 | Pole | Weight | Signal Description | Big Five Mapping | Example Context |
 |------|--------|--------------------|-----------------|-----------------|
@@ -112,11 +112,11 @@ Use this table for rapid signal identification. For full signal details and weig
 
 ---
 
-## T/F — Thinking / Feeling ↔ Agreeableness (A) [Partial]
+## T/F — 思考 / 情感 ↔ 宜人性 Agreeableness (A) [部分映射]
 
-**Mapping**: Weak (partial). F pole → high Agreeableness; T pole → low Agreeableness. BUT T ≠ disagreeable, and A captures trust/cooperation beyond decision-making logic. T/F signals only PARTIALLY map to A — record the A mapping only when the signal specifically involves cooperation/trust/harmony, not when it's purely about logical analysis.
+**映射**: 弱映射（部分）。F极→高Agreeableness；T极→低Agreeableness。 BUT T ≠ disagreeable, and A captures trust/cooperation beyond decision-making logic. T/F signals only PARTIALLY map to A — record the A mapping only when the signal specifically involves cooperation/trust/harmony, not when it's purely about logical analysis.
 
-### Decision-Making Signals
+### 决策信号
 
 | Pole | Weight | Signal Description | Big Five Mapping | Example Context |
 |------|--------|--------------------|-----------------|-----------------|
@@ -129,7 +129,7 @@ Use this table for rapid signal identification. For full signal details and weig
 | F | 1 | Decisions influenced by personal values and beliefs | high A (partial) | User references "what feels right", personal principles |
 | F | 1 | Takes individual circumstances into account | high A (partial) | User advocates exceptions based on specific situations |
 
-### Communication Style Signals
+### 沟通风格信号
 
 | Pole | Weight | Signal Description | Big Five Mapping | Example Context |
 |------|--------|--------------------|-----------------|-----------------|
@@ -138,7 +138,7 @@ Use this table for rapid signal identification. For full signal details and weig
 | F | 2 | Diplomatic, considerate feedback; careful with wording | high A | User frames criticism constructively, considers the recipient |
 | F | 1 | Uses emotionally expressive language | — (no A mapping) | User shares feelings, excitement, concern openly |
 
-### Task Approach Signals
+### 任务执行信号
 
 | Pole | Weight | Signal Description | Big Five Mapping | Example Context |
 |------|--------|--------------------|-----------------|-----------------|
@@ -149,11 +149,11 @@ Use this table for rapid signal identification. For full signal details and weig
 
 ---
 
-## J/P — Judging / Perceiving ↔ Conscientiousness (C) [Moderate]
+## J/P — 判断 / 感知 ↔ 尽责性 Conscientiousness (C) [中等映射]
 
-**Mapping**: Moderate. J pole → high Conscientiousness; P pole → low Conscientiousness. C is broader than J/P — it includes achievement drive and self-discipline that J/P doesn't capture.
+**映射**: 中等映射。J极→高Conscientiousness；P极→低Conscientiousness。 C is broader than J/P — it includes achievement drive and self-discipline that J/P doesn't capture.
 
-### Task Approach Signals
+### 任务执行信号
 
 | Pole | Weight | Signal Description | Big Five Mapping | Example Context |
 |------|--------|--------------------|-----------------|-----------------|
@@ -166,7 +166,7 @@ Use this table for rapid signal identification. For full signal details and weig
 | P | 1 | Burst-style work rhythm; non-uniform effort distribution | low C | User works intensely near deadlines rather than steadily |
 | P | 1 | Thrives in changing, unpredictable environments | low C | User embraces pivots and scope changes |
 
-### Communication Style Signals
+### 沟通风格信号
 
 | Pole | Weight | Signal Description | Big Five Mapping | Example Context |
 |------|--------|--------------------|-----------------|-----------------|
@@ -175,7 +175,7 @@ Use this table for rapid signal identification. For full signal details and weig
 | P | 2 | Flexible attitude toward deadlines | low C | User treats deadlines as guidelines, not absolutes |
 | P | 1 | Exploratory, divergent responses | low C | User offers multiple possibilities rather than one clear answer |
 
-### Decision-Making Signals
+### 决策信号
 
 | Pole | Weight | Signal Description | Big Five Mapping | Example Context |
 |------|--------|--------------------|-----------------|-----------------|
@@ -186,11 +186,11 @@ Use this table for rapid signal identification. For full signal details and weig
 
 ---
 
-## N — Neuroticism (Big Five Only, No MBTI Equivalent)
+## N — 神经质 Neuroticism (Big Five 独有，无MBTI对应)
 
 This dimension has no MBTI mapping. All signals below only populate the Big Five Neuroticism profile.
 
-### Communication Style Signals
+### 沟通风格信号
 
 | Pole | Weight | Signal Description | Big Five Mapping | Example Context |
 |------|--------|--------------------|-----------------|-----------------|
@@ -203,7 +203,7 @@ This dimension has no MBTI mapping. All signals below only populate the Big Five
 | low N | 1 | Quick recovery from setbacks; moves on without dwelling | low N | User acknowledges problems briefly then pivots to solutions |
 | low N | 1 | Comfortable sharing opinions without hedging | low N | User states positions directly without excessive qualifiers |
 
-### Task Approach Signals
+### 任务执行信号
 
 | Pole | Weight | Signal Description | Big Five Mapping | Example Context |
 |------|--------|--------------------|-----------------|-----------------|
@@ -213,7 +213,7 @@ This dimension has no MBTI mapping. All signals below only populate the Big Five
 | low N | 2 | Takes calculated risks without excessive deliberation | low N | User says "let's try it", "we can pivot if needed" |
 | low N | 1 | Minimal need for external validation | low N | User makes decisions independently, rarely asks "is this OK?" |
 
-### Decision-Making Signals
+### 决策信号
 
 | Pole | Weight | Signal Description | Big Five Mapping | Example Context |
 |------|--------|--------------------|-----------------|-----------------|
@@ -224,9 +224,9 @@ This dimension has no MBTI mapping. All signals below only populate the Big Five
 
 ---
 
-## Signal Detection Guidelines
+## 信号检测指南
 
-### When to Record an Observation
+### 何时记录
 
 Record a signal when:
 
@@ -235,7 +235,7 @@ Record a signal when:
 - The pattern is **clearly observable** without subjective interpretation
 - The behavior represents a **natural preference**, not a forced adaptation
 
-### When NOT to Record
+### 何时不记录
 
 Do not record when:
 
@@ -244,7 +244,7 @@ Do not record when:
 - The observation is based on subjective impression rather than concrete evidence
 - The behavior is ambiguous and could fit either pole equally
 
-### Cross-Framework Mapping Rules
+### 跨框架映射规则
 
 When recording an observation that maps to both frameworks:
 
@@ -261,17 +261,17 @@ Each observation receives a unique ID following the format `obs_XXX`:
 
 ---
 
-## Cognitive Function-Level Signal Mapping (Deep Layer)
+## 认知功能级信号映射（深度层）
 
 While dimension signals answer *what* pole the user prefers, function-level signals answer *how* the user operates — which cognitive mechanism is driving the behavior.
 
-### When to Use Function-Level Signals
+### 何时使用功能级信号
 
 Record a function observation when the behavioral pattern clearly expresses one of the 8 cognitive functions with sufficient specificity that a dimension observation alone would miss the mechanism.
 
 **Example**: User provides pros/cons lists — dimension signal is T (Thinking). But is it Ti (checking internal logical consistency) or Te (measuring against external effectiveness)? The dimension doesn't distinguish; the function does.
 
-### Ni — Introverted Intuition (Convergent Pattern-Seeking)
+### Ni — 内倾直觉（收敛模式搜索）
 
 | Pole | Weight | Signal Description | Axis | Example Context |
 |------|--------|--------------------|------|-----------------|
@@ -280,7 +280,7 @@ Record a function observation when the behavioral pattern clearly expresses one 
 | Ni | 1 | Describes a vivid long-term vision or outcome | Ni-Se | "I can see exactly where this will end up in 2 years" |
 | Ni | 1 | Frustrated by over-detailed explanations; wants the pattern | Ni-Se | "Give me the big picture, not the steps" |
 
-### Ne — Extraverted Intuition (Divergent Possibility-Seeking)
+### Ne — 外倾直觉（发散可能性搜索）
 
 | Pole | Weight | Signal Description | Axis | Example Context |
 |------|--------|--------------------|------|-----------------|
@@ -289,7 +289,7 @@ Record a function observation when the behavioral pattern clearly expresses one 
 | Ne | 1 | Spontaneously brainstorms without focusing on one idea | Ne-Si | "We could do X, or what about Y? And Z is also interesting..." |
 | Ne | 1 | Resists being pinned to one explanation or plan | Ne-Si | "But let's not decide yet — there might be other angles" |
 
-### Si — Introverted Sensing (Past-Referenced Detail)
+### Si — 内倾感觉（过往参照细节）
 
 | Pole | Weight | Signal Description | Axis | Example Context |
 |------|--------|--------------------|------|-----------------|
@@ -298,7 +298,7 @@ Record a function observation when the behavioral pattern clearly expresses one 
 | Si | 1 | Remembers precise details from past conversations or events | Ne-Si | "You mentioned on March 15th that X was a concern" |
 | Si | 1 | Discomfort when well-established routines are disrupted | Ne-Si | "Why are we changing the format? The old one was fine" |
 
-### Se — Extraverted Sensing (Immediate Present Focus)
+### Se — 外倾感觉（即时当下焦点）
 
 | Pole | Weight | Signal Description | Axis | Example Context |
 |------|--------|--------------------|------|-----------------|
@@ -307,7 +307,7 @@ Record a function observation when the behavioral pattern clearly expresses one 
 | Se | 1 | Responds quickly to changing environment or input | Ni-Se | Pivots approach based on new sensory information |
 | Se | 1 | Enjoys hands-on, physical, or sensory-rich activities | Ni-Se | Describes appreciation for aesthetics, texture, physical experience |
 
-### Ti — Introverted Thinking (Internal Logic System)
+### Ti — 内倾思考（内部逻辑系统）
 
 | Pole | Weight | Signal Description | Axis | Example Context |
 |------|--------|--------------------|------|-----------------|
@@ -316,7 +316,7 @@ Record a function observation when the behavioral pattern clearly expresses one 
 | Ti | 1 | Spots logical contradictions others don't notice | Ti-Fe | "If we accept premise X, then conclusion Y doesn't hold" |
 | Ti | 1 | Prefers precision of language and definitions | Ti-Fe | "Let's define what we mean by 'good' before we proceed" |
 
-### Te — Extraverted Thinking (External Efficiency System)
+### Te — 外倾思考（外部效率系统）
 
 | Pole | Weight | Signal Description | Axis | Example Context |
 |------|--------|--------------------|------|-----------------|
@@ -325,7 +325,7 @@ Record a function observation when the behavioral pattern clearly expresses one 
 | Te | 1 | Measures output against objective external criteria | Fi-Te | "Industry standard is X, let's benchmark against that" |
 | Te | 1 | Frustrated when process is inefficient or circular | Fi-Te | "This meeting could have been an email — let's be efficient" |
 
-### Fi — Introverted Feeling (Personal Value Compass)
+### Fi — 内倾情感（个人价值罗盘）
 
 | Pole | Weight | Signal Description | Axis | Example Context |
 |------|--------|--------------------|------|-----------------|
@@ -334,7 +334,7 @@ Record a function observation when the behavioral pattern clearly expresses one 
 | Fi | 1 | Expresses strong personal identity through preferences | Fi-Te | "That's just not who I am — I need to be authentic" |
 | Fi | 1 | Evaluates first by whether something feels right personally | Fi-Te | "Something about this doesn't sit well with me" |
 
-### Fe — Extraverted Feeling (Group Harmony System)
+### Fe — 外倾情感（群体和谐系统）
 
 | Pole | Weight | Signal Description | Axis | Example Context |
 |------|--------|--------------------|------|-----------------|
@@ -343,7 +343,7 @@ Record a function observation when the behavioral pattern clearly expresses one 
 | Fe | 1 | Feels discomfort when there's group tension or conflict | Ti-Fe | "There's some tension in the room, should we address it?" |
 | Fe | 1 | Prioritizes group cohesion over individual preference | Ti-Fe | "Even though I prefer X, I'm okay with Y if it works for everyone" |
 
-### Compound Function Pattern Signals
+### 复合功能模式信号
 
 Beyond individual function observations, these compound patterns reveal the user's operating mode:
 
@@ -361,7 +361,7 @@ Beyond individual function observations, these compound patterns reveal the user
 | User shows both Ti AND Te | Both axes | Can both analyze and execute — rare and powerful |
 | User shows both Fi AND Fe | Both axes | Can both hold personal values AND adapt to group — mature emotional intelligence |
 
-### Function Signal Integration Rules
+### 功能信号整合规则
 
 When recording both a dimension observation AND a function observation from the same behavioral signal:
 

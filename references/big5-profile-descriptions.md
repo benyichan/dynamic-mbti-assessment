@@ -2,9 +2,9 @@
 
 Big Five does not produce discrete "types" like MBTI. Instead, it describes personality through a **continuous profile** — a 5-dimensional score combination. This reference provides interpretation templates for each dimension at different levels (low / medium / high) and common profile patterns.
 
-## Dimension-Level Descriptions
+## 维度等级说明
 
-### Openness (开放性)
+### 开放性 Openness
 
 **Low (score < 35)**:
 - **Profile name**: 实务实干型
@@ -24,7 +24,7 @@ Big Five does not produce discrete "types" like MBTI. Instead, it describes pers
 - **Strengths**: 创造力强、跨领域联想、概念化能力、视野开阔
 - **Challenges**: 可能忽略实操细节、想法多于行动、容易分散注意力
 
-### Conscientiousness (尽责性)
+### 尽责性 Conscientiousness
 
 **Low (score < 35)**:
 - **Profile name**: 灵活自发型
@@ -44,7 +44,7 @@ Big Five does not produce discrete "types" like MBTI. Instead, it describes pers
 - **Strengths**: 高执行力、可靠性、目标达成率、注重细节和规范
 - **Challenges**: 可能过度僵化、对计划偏差焦虑、难以应对突发变更、完美主义倾向
 
-### Extraversion (外倾性)
+### 外倾性 Extraversion
 
 **Low (score < 35)**:
 - **Profile name**: 深度内省型
@@ -64,7 +64,7 @@ Big Five does not produce discrete "types" like MBTI. Instead, it describes pers
 - **Strengths**: 沟通影响力、团队激活能力、快速建立关系、乐观感染力
 - **Challenges**: 可能忽略独处反思需要、决策过于仓促、在安静环境中容易焦躁
 
-### Agreeableness (宜人性)
+### 宜人性 Agreeableness
 
 **Low (score < 35)**:
 - **Profile name**: 独立批判型
@@ -84,7 +84,7 @@ Big Five does not produce discrete "types" like MBTI. Instead, it describes pers
 - **Strengths**: 同理心、团队凝聚力、冲突化解、营造信任
 - **Challenges**: 可能回避必要冲突、过度迁就、难以说"不"、决策时过度考虑他人感受
 
-### Neuroticism (神经质/情绪稳定性)
+### 神经质 Neuroticism / 情绪稳定性
 
 **Low (score < 35)**:
 - **Profile name**: 情绪稳健型
@@ -106,7 +106,7 @@ Big Five does not produce discrete "types" like MBTI. Instead, it describes pers
 
 ---
 
-## Common Profile Patterns
+## 常见画像组合
 
 These are frequently observed combinations that describe holistic personality patterns:
 

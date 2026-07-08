@@ -1,6 +1,6 @@
 # MBTI 16 Type Descriptions
 
-## Analysts (NT)
+## 分析家 (NT)
 
 ### INTJ — The Architect
 
@@ -34,7 +34,7 @@
 
 **Potential blind spots**: May start more projects than they finish, can be argumentative for sport, difficulty with follow-through, tendency to overlook practical constraints, restlessness.
 
-## Diplomats (NF)
+## 外交家 (NF)
 
 ### INFJ — The Advocate
 
@@ -68,7 +68,7 @@
 
 **Potential blind spots**: May struggle with follow-through, can be scattered across many interests, difficulty with detailed work, tendency toward overcommitment, conflict avoidance.
 
-## Sentinels (SJ)
+## 守护者 (SJ)
 
 ### ISTJ — The Inspector
 
@@ -102,7 +102,7 @@
 
 **Potential blind spots**: Can be overly concerned with social approval, may avoid necessary conflict, difficulty with abstract thinking, tendency toward conformity, emotional vulnerability to criticism.
 
-## Explorers (SP)
+## 探索者 (SP)
 
 ### ISTP — The Virtuoso
 
@@ -138,7 +138,7 @@
 
 ---
 
-## Type Groupings Summary
+## 类型分组总结
 
 | Group | Types | Shared Characteristics |
 |-------|-------|----------------------|

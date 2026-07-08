@@ -1,6 +1,6 @@
-# Jungian Cognitive Functions
+# Jungian 认知功能
 
-## Why This Matters
+## 为什么重要
 
 MBTI's four dichotomies (E/I, S/N, T/F, J/P) describe **what** a person prefers on the surface. The eight cognitive functions (Ni, Ne, Si, Se, Ti, Te, Fi, Fe) describe **how** they actually think and process — the engine behind the label.
 
@@ -9,11 +9,11 @@ A function-level analysis reads: "Ni dominant (internal pattern-seeking) with Te
 
 The difference is the difference between knowing someone's job title and understanding how they do it.
 
-## The Eight Functions
+## 八个功能
 
-### Perceiving Functions (Information Intake)
+### 感知功能（信息输入）
 
-| Function | Name | Mode | Core Drive |
+| 功能 | 名称 | 模式 | 核心驱动力 |
 |----------|------|------|------------|
 | **Ni** | Introverted Intuition | Internal, abstract, time-focused | Single converging insight: sees one deep pattern unfolding over time |
 | **Ne** | Extraverted Intuition | External, abstract, possibility-focused | Multiple diverging possibilities: sees the branches, the "what ifs" |
@@ -48,9 +48,9 @@ The difference is the difference between knowing someone's job title and underst
 - Common in: ESTP (dom), ESFP (dom), ISTP (aux), ISFP (aux)
 - Behavioral signal: Highly observant of concrete details; quick to act on physical surroundings; enjoys hands-on, immediate engagement
 
-### Judging Functions (Decision Making)
+### 判断功能（决策）
 
-| Function | Name | Mode | Core Drive |
+| 功能 | 名称 | 模式 | 核心驱动力 |
 |----------|------|------|------------|
 | **Ti** | Introverted Thinking | Internal, logical analysis | Personal logical framework: "Does this internal system make sense?" |
 | **Te** | Extraverted Thinking | External, objective efficiency | External efficiency: "What works? What's the most effective way?" |
@@ -85,11 +85,11 @@ The difference is the difference between knowing someone's job title and underst
 - Common in: ENFJ (dom), ESFJ (dom), INFJ (aux), ISFJ (aux)
 - Behavioral signal: Checks in on others' emotions; adjusts behavior to maintain group harmony; aware of social dynamics; "are we all okay with this?"
 
-## Function Stacks
+## 功能堆栈
 
 Every type has a four-function stack: Dominant → Auxiliary → Tertiary → Inferior. The first two (conscious, developed) and the last two (less conscious, less developed) create the type's core personality architecture.
 
-### Analysts (NT)
+### 分析家 (NT)
 
 | Type | Dominant | Auxiliary | Tertiary | Inferior | Function Axes |
 |------|----------|-----------|----------|----------|---------------|
@@ -98,7 +98,7 @@ Every type has a four-function stack: Dominant → Auxiliary → Tertiary → In
 | **ENTJ** | Te (extraverted thinking) | Ni (introverted intuition) | Se (extraverted sensing) | Fi (introverted feeling) | Te-Fi + Ni-Se |
 | **ENTP** | Ne (extraverted intuition) | Ti (introverted thinking) | Fe (extraverted feeling) | Si (introverted sensing) | Ne-Si + Ti-Fe |
 
-### Diplomats (NF)
+### 外交家 (NF)
 
 | Type | Dominant | Auxiliary | Tertiary | Inferior | Function Axes |
 |------|----------|-----------|----------|----------|---------------|
@@ -107,7 +107,7 @@ Every type has a four-function stack: Dominant → Auxiliary → Tertiary → In
 | **ENFJ** | Fe (extraverted feeling) | Ni (introverted intuition) | Se (extraverted sensing) | Ti (introverted thinking) | Fe-Ti + Ni-Se |
 | **ENFP** | Ne (extraverted intuition) | Fi (introverted feeling) | Te (extraverted thinking) | Si (introverted sensing) | Ne-Si + Fi-Te |
 
-### Sentinels (SJ)
+### 守护者 (SJ)
 
 | Type | Dominant | Auxiliary | Tertiary | Inferior | Function Axes |
 |------|----------|-----------|----------|----------|---------------|
@@ -116,7 +116,7 @@ Every type has a four-function stack: Dominant → Auxiliary → Tertiary → In
 | **ESTJ** | Te (extraverted thinking) | Si (introverted sensing) | Ne (extraverted intuition) | Fi (introverted feeling) | Te-Fi + Si-Ne |
 | **ESFJ** | Fe (extraverted feeling) | Si (introverted sensing) | Ne (extraverted intuition) | Ti (introverted thinking) | Fe-Ti + Si-Ne |
 
-### Explorers (SP)
+### 探索者 (SP)
 
 | Type | Dominant | Auxiliary | Tertiary | Inferior | Function Axes |
 |------|----------|-----------|----------|----------|---------------|
@@ -125,39 +125,39 @@ Every type has a four-function stack: Dominant → Auxiliary → Tertiary → In
 | **ESTP** | Se (extraverted sensing) | Ti (introverted thinking) | Fe (extraverted feeling) | Ni (introverted intuition) | Se-Ni + Ti-Fe |
 | **ESFP** | Se (extraverted sensing) | Fi (introverted feeling) | Te (extraverted thinking) | Ni (introverted intuition) | Se-Ni + Fi-Te |
 
-## Function Axes
+## 功能轴
 
 The eight functions pair into four axes. Each axis has an introverted and extraverted version — you can deploy both, but one is preferred.
 
-### Perceiving Axes
+### 感知轴
 
-**Ni-Se Axis** — Time-depth perception
+**Ni-Se 轴** — Time-depth perception
 - Ni: sees the ONE future trajectory, the converging pattern
 - Se: absorbs the present moment, the immediate reality
 - Tension: Ni pushes toward future meaning; Se pulls toward present experience
 - Types with this axis: INTJ, INFJ, ENTJ, ENFJ, ISTP, ISFP, ESTP, ESFP
 
-**Ne-Si Axis** — Pattern-library perception
+**Ne-Si 轴** — Pattern-library perception
 - Ne: sees the MANY possibilities, the diverging branches
 - Si: catalogs past experience as reference library
 - Tension: Ne generates new options; Si checks against what worked before
 - Types with this axis: INTP, INFP, ENTP, ENFP, ISTJ, ISFJ, ESTJ, ESFJ
 
-### Judging Axes
+### 判断轴
 
-**Ti-Fe Axis** — Logic-harmony judgment
+**Ti-Fe 轴** — Logic-harmony judgment
 - Ti: deconstructs for internal logical consistency
 - Fe: checks for social/external harmony
 - Tension: Ti says "this is logically inconsistent"; Fe says "this will upset people"
 - Types with this axis: INTP, ISTP, ENTP, ESTP, INFJ, ISFJ, ENFJ, ESFJ
 
-**Fi-Te Axis** — Value-effectiveness judgment
+**Fi-Te 轴** — Value-effectiveness judgment
 - Fi: measures against personal values and authenticity
 - Te: measures against external effectiveness and results
 - Tension: Fi asks "is this right for me?"; Te asks "does this work?"
 - Types with this axis: INTJ, INFP, ENTJ, ENFP, ISTJ, ISFP, ESTJ, ESFP
 
-## Shadow Functions
+## 阴影功能
 
 Each type's shadow is the opposite type's function stack. Shadow functions emerge under stress, fatigue, or when the conscious functions are blocked.
 
@@ -180,7 +180,7 @@ Each type's shadow is the opposite type's function stack. Shadow functions emerg
 | ESTP | INFJ | Ni (shadow of Se), Fe (shadow of Ti), Ti (shadow of Fe), Se (shadow of Ni) |
 | ESFP | INTJ | Ni (shadow of Se), Te (shadow of Fi), Fi (shadow of Te), Se (shadow of Ni) |
 
-### Grip Stress — Inferior Function Takeover
+### 劣等功能掌控（Grip Stress）
 
 When under extreme stress, a type's weakest function (inferior) can "grip" consciousness, causing uncharacteristic behavior. Recognizing grip stress is one of the most practical applications of function analysis.
 
@@ -195,7 +195,7 @@ When under extreme stress, a type's weakest function (inferior) can "grip" consc
 | Fi (INFP/ISFP) | **Te** | Micromanaging, controlling behavior: aggressive project management, harsh judgments of others' incompetence, rigid rule enforcement. Opposite of their gentle, value-driven flexibility. |
 | Fe (ENFJ/ESFJ) | **Ti** | Cold, hypercritical analysis: withdrawing emotionally, making cutting logical critiques, rejecting social obligations. Opposite of their warm, harmony-seeking nature. |
 
-### Unexpressed Function Pattern
+### 未表达功能模式
 
 When a function is in the shadow (unconscious), the person often fails to recognize it in themselves but notices it easily in others — usually with irritation. This creates predictable friction patterns:
 
@@ -203,11 +203,11 @@ When a function is in the shadow (unconscious), the person often fails to recogn
 - **INTP (Ti-Ne)** irritated by **ESFJ (Fe-Si)**: "they care more about feelings than truth"
 - **ENTP (Ne-Ti)** annoyed by **INTJ (Ni-Te)**: "they lock onto one thing and can't see alternatives"
 
-## Type Development Stages
+## 类型发展阶段
 
 Functions don't all develop at once. The typical life-stage progression:
 
-| Stage | Age Range | Function | What Develops |
+| 阶段 | 年龄段 | 功能 | 发展内容 |
 |-------|-----------|----------|---------------|
 | 1 | Childhood-20s | **Dominant** | Core identity, natural strength, what comes effortlessly |
 | 2 | 20s-30s | **Auxiliary** | Supporting function, balances dominant, provides depth |
@@ -219,57 +219,57 @@ In practice, this means:
 - A 45-year-old INTJ has well-developed Ni-Te with emerging **Fi** (tertiary, personal values) and occasionally accesses **Se** (inferior, present-moment awareness)
 - A type's immature expression often shows the dominant function without the balance of the auxiliary — an undeveloped INTJ is all Ni (paralyzed by visions of the future) with no Te (no action)
 
-## Function-Level Behavioral Signals
+## 功能级行为信号
 
-### Ni Signals
+### Ni 信号
 - "I have a feeling about this" — cannot explain the reasoning chain but trusts the insight
 - Projects consequences far into the future from current observations
 - Frustrated by over-detailed explanations, wants the core pattern
 - Tends to speak in definite, certain terms about future outcomes
 
-### Ne Signals
+### Ne 信号
 - Generates multiple alternatives before choosing one
 - Connects the current topic to unrelated domains
 - Says "that reminds me of..." frequently
 - Restless when forced to dwell on one idea too long
 
-### Si Signals
+### Si 信号
 - Compares current situation to past experiences (explicitly)
 - Values tradition, routine, established methods
 - Remembers specific details from past conversations
 - Seeks to maintain consistency across situations
 
-### Se Signals
+### Se 信号
 - Notices concrete details others miss
 - Hands-on, learns by doing, not by reading
 - Responds quickly to changing environment
 - Enjoys physical engagement and sensory experiences
 
-### Ti Signals
+### Ti 信号
 - Deconstructs arguments for logical consistency
 - Asks "but WHY?" to get to first principles
 - Prefers understanding the system over getting the answer
 - Spots logical contradictions others miss
 
-### Te Signals
+### Te 信号
 - Creates systems, schedules, and frameworks for efficiency
 - Makes decisions with available data rather than waiting for perfect info
 - Measures output against objective criteria
 - Says "let's just do it" when analysis becomes circular
 
-### Fi Signals
+### Fi 信号
 - Strong personal moral compass, resistant to being told what to value
 - Chooses based on "what feels right to me" even when it's not the efficient choice
 - Values authenticity over social harmony
 - Expresses individual identity through choices and preferences
 
-### Fe Signals
+### Fe 信号
 - Naturally adjusts tone and content to maintain group harmony
 - Checks in on others' emotional state
 - Feels discomfort when there's tension in the room
 - Prioritizes group cohesion over individual expression
 
-## Using Functions in Dual-Framework Analysis
+## 在双框架分析中使用功能
 
 Functions provide the **mechanism** behind both MBTI preferences and Big Five scores:
 
