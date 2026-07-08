@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>双框架人格画像 — MBTI + Big Five</title>
+    <style>
+        :root {
+            /* Material Design 3 Color System */
+            --md-sys-color-primary: #3b82f6;
+            --md-sys-color-on-primary: #ffffff;
+            --md-sys-color-primary-container: #d6e4ff;
+            --md-sys-color-on-primary-container: #002766;
+            --md-sys-color-secondary: #8b5cf6;
+            --md-sys-color-on-secondary: #ffffff;
+            --md-sys-color-secondary-container: #e8ddff;
+            --md-sys-color-on-secondary-container: #260e5e;
+            --md-sys-color-tertiary: #14b8a6;
+            --md-sys-color-on-tertiary: #ffffff;
+            --md-sys-color-tertiary-container: #baf2ea;
+            --md-sys-color-on-tertiary-container: #00201c;
+            --md-sys-color-error: #ef4444;
+            --md-sys-color-on-error: #ffffff;
+            --md-sys-color-error-container: #ffdad6;
+            --md-sys-color-on-error-container: #410002;
+            --md-sys-color-surface: #ffffff;
+            --md-sys-color-surface-dim: #f3f4f8;
+            --md-sys-color-surface-bright: #ffffff;
+            --md-sys-color-surface-container-lowest: #ffffff;
+            --md-sys-color-surface-container-low: #f8f9fc;
+            --md-sys-color-surface-container: #f0f1f5;
+            --md-sys-color-surface-container-high: #e9eaef;
+            --md-sys-color-surface-container-highest: #e2e3e9;
+            --md-sys-color-on-surface: #1d1d1f;
+            --md-sys-color-on-surface-variant: #5e5e62;
+            --md-sys-color-outline: #c4c4c9;
+            --md-sys-color-outline-variant: #e1e1e6;
+
+            /* MD3 Elevation & Surface Tint */
+            --md-sys-color-surface-tint: var(--md-sys-color-primary);
+            --md-sys-elevation-level0: none;
+            --md-sys-elevation-level1:
+                0 1px 2px rgba(0,0,0,0.08),
+                0 1px 3px 1px rgba(0,0,0,0.04);
+            --md-sys-elevation-level2:
+                0 1px 2px rgba(0,0,0,0.08),
+                0 2px 6px 2px rgba(0,0,0,0.04);
+            --md-sys-elevation-level3:
+                0 1px 3px rgba(0,0,0,0.08),
+                0 4px 8px 3px rgba(0,0,0,0.04);
+            --md-sys-elevation-level4:
+                0 2px 3px rgba(0,0,0,0.08),
+                0 6px 10px 4px rgba(0,0,0,0.04);
+            --md-sys-elevation-level5:
+                0 4px 4px rgba(0,0,0,0.08),
+                0 8px 12px 6px rgba(0,0,0,0.04);
+
+            /* MD3 State Layer Opacities */
+            --md-sys-state-hover-opacity: 0.04;
+            --md-sys-state-focus-opacity: 0.12;
+            --md-sys-state-pressed-opacity: 0.10;
+            --md-sys-state-dragged-opacity: 0.16;
+
+            /* MD3 Motion */
+            --md-sys-motion-duration-short1: 50ms;
+            --md-sys-motion-duration-short2: 100ms;
+            --md-sys-motion-duration-short3: 150ms;
+            --md-sys-motion-duration-short4: 200ms;
+            --md-sys-motion-duration-medium1: 250ms;
+            --md-sys-motion-duration-medium2: 300ms;
+            --md-sys-motion-duration-medium3: 350ms;
+            --md-sys-motion-duration-medium4: 400ms;
+            --md-sys-motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+            --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+            --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+            --md-sys-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+
+            /* Legacy aliases for compatibility */
+            --color-bg: transparent;
+            --color-surface: var(--md-sys-color-surface);
+            --color-surface-elevated: var(--md-sys-color-surface-container-low);
+            --color-surface-hover: rgba(0,0,0,0.04);
+            --color-border: var(--md-sys-color-outline-variant);
+            --color-border-hover: var(--md-sys-color-outline);
+            --color-text-primary: var(--md-sys-color-on-surface);
+            --color-text-secondary: var(--md-sys-color-on-surface-variant);
+            --color-text-tertiary: #8e8e93;
+            --color-text-muted: #b0b0b5;
+            --color-mbti: var(--md-sys-color-primary);
+            --color-mbti-soft: var(--md-sys-color-primary-container);
+            --color-big5: var(--md-sys-color-secondary);
+            --color-big5-soft: var(--md-sys-color-secondary-container);
+            --color-success: #34d399;
+            --color-warning: #f59e0b;
+            --color-danger: var(--md-sys-color-error);
+
+            --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-full: 9999px;
+            --transition-base: var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+        }
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.35); }
+            50% { box-shadow: 0 0 0 10px rgba(59,130,246,0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 90% 0%, rgba(59,130,246,0.05) 0%, transparent 35%),
+                radial-gradient(circle at 10% 100%, rgba(139,92,246,0.04) 0%, transparent 35%),
+                var(--md-sys-color-surface-dim);
+            background-attachment: fixed;
+            font-family: var(--font-sans);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        :focus-visible {
+            outline: 2px solid var(--md-sys-color-primary);
+            outline-offset: 2px;
+        }
+        .container {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 48px 24px 64px;
+        }
+        @media (max-width: 640px) {
+            .container { padding: 24px 16px 40px; }
+        }
+        .header {
+            background: var(--md-sys-color-surface);
+            box-shadow: var(--md-sys-elevation-level2);
+            border-radius: var(--radius-xl);
+            padding: 36px 40px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--md-sys-color-primary) 0%, var(--md-sys-color-secondary) 100%);
+        }
+        .header::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(59,130,246,0.04) 0%, transparent 55%);
+            pointer-events: none;
+        }
+        .header-title {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--md-sys-color-on-surface);
+            position: relative;
+            z-index: 1;
+        }
+        .header-subtitle {
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        .header-dual {
+            display: flex;
+            gap: 16px;
+            margin-top: 28px;
+            align-items: stretch;
+        }
+        @media (max-width: 640px) {
+            .header-dual { flex-direction: column; }
+        }
+        .header-mbti {
+            background: var(--md-sys-color-primary-container);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            flex: 0 0 auto;
+            min-width: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+        .header-mbti-type {
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--md-sys-color-on-primary-container);
+            letter-spacing: 1px;
+            line-height: 1;
+            font-family: "Roboto", "Google Sans", "SF Pro Display", sans-serif;
+        }
+        .header-mbti-name {
+            font-size: 14px;
+            color: var(--md-sys-color-on-primary-container);
+            opacity: 0.8;
+            margin-top: 8px;
+        }
+        .header-mbti-conf {
+            font-size: 12px;
+            color: var(--md-sys-color-on-primary-container);
+            opacity: 0.7;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .header-mbti-conf::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--color-warning);
+            display: inline-block;
+        }
+        .header-big5 {
+            background: var(--md-sys-color-secondary-container);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+        .header-big5-profile {
+            font-size: 14px;
+            line-height: 2;
+            color: var(--md-sys-color-on-secondary-container);
+        }
+        .header-big5-profile span {
+            display: inline-flex;
+            align-items: center;
+            height: 28px;
+            padding: 0 12px;
+            border-radius: var(--radius-full);
+            background: var(--md-sys-color-surface);
+            margin: 2px 6px 2px 0;
+            font-size: 13px;
+            font-weight: 500;
+            font-family: "Roboto", "Google Sans", "SF Pro Display", sans-serif;
+            color: var(--md-sys-color-on-secondary-container);
+            box-shadow: var(--md-sys-elevation-level1);
+        }
+        .header-big5-conf {
+            font-size: 12px;
+            color: var(--md-sys-color-on-secondary-container);
+            opacity: 0.7;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .header-big5-conf::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--color-warning);
+            display: inline-block;
+        }
+        .data-warning {
+            background: var(--md-sys-color-surface-container-low);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+            box-shadow: var(--md-sys-elevation-level0);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            line-height: 1.6;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .data-warning::before {
+            content: "⚠";
+            font-size: 18px;
+            color: var(--color-warning);
+            flex-shrink: 0;
+            line-height: 1.4;
+        }
+        .framework-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            margin-bottom: 12px;
+            margin-top: 32px;
+            border-radius: var(--radius-lg);
+            background: var(--md-sys-color-surface);
+            box-shadow: inset 0 0 0 1px var(--color-border);
+        }
+        .framework-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 500;
+            height: 34px;
+            transition: all var(--transition-base);
+        }
+        .badge-mbti {
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+        }
+        .badge-big5 {
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+        }
+        .framework-note {
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
+        .card {
+            background: var(--md-sys-color-surface);
+            box-shadow: var(--md-sys-elevation-level1);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            margin-bottom: 16px;
+            transition: box-shadow var(--transition-base), transform var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--md-sys-color-surface-tint);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-base);
+        }
+        .card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(59,130,246,0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .card:hover {
+            box-shadow: var(--md-sys-elevation-level3);
+            transform: translateY(-1px);
+        }
+        .card:hover::before {
+            opacity: var(--md-sys-state-hover-opacity);
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--md-sys-color-on-surface);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .card-title-icon {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .card-title-icon.mbti {
+            background: var(--md-sys-color-primary);
+        }
+        .card-title-icon.big5 {
+            background: var(--md-sys-color-secondary);
+        }
+        .radar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .radar-grid { grid-template-columns: 1fr; }
+        }
+        .radar-item {
+            text-align: center;
+            background: var(--md-sys-color-surface-container-low);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            transition: box-shadow var(--transition-base), transform var(--transition-base), background var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+        .radar-item::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--md-sys-color-surface-tint);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-base);
+        }
+        .radar-item:hover {
+            background: var(--md-sys-color-surface-container);
+            box-shadow: var(--md-sys-elevation-level2);
+            transform: translateY(-1px);
+        }
+        .radar-item:hover::before {
+            opacity: var(--md-sys-state-hover-opacity);
+        }
+        .radar-item svg {
+            width: 100%;
+            height: auto;
+        }
+        .radar-label {
+            font-size: 12px;
+            color: var(--md-sys-color-on-surface-variant);
+            margin-top: 12px;
+        }
+        .type-card {
+            background: var(--md-sys-color-surface);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--md-sys-elevation-level1);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            margin-bottom: 16px;
+            transition: box-shadow var(--transition-base), transform var(--transition-base);
+        }
+        .type-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--md-sys-color-surface-tint);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-base);
+        }
+        .type-card:hover {
+            box-shadow: var(--md-sys-elevation-level3);
+            transform: translateY(-1px);
+        }
+        .type-card:hover::before {
+            opacity: var(--md-sys-state-hover-opacity);
+        }
+        .type-code {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--md-sys-color-primary);
+            letter-spacing: 2px;
+            line-height: 1;
+            font-family: "Roboto", "Google Sans", "SF Pro Display", sans-serif;
+        }
+        .type-name {
+            font-size: 18px;
+            color: var(--md-sys-color-on-surface-variant);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        .type-desc {
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+            margin-top: 16px;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+        .type-traits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        .type-traits span {
+            display: inline-flex;
+            align-items: center;
+            height: 32px;
+            font-size: 13px;
+            padding: 0 16px;
+            border-radius: var(--radius-full);
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            font-weight: 500;
+            transition: background var(--transition-base), box-shadow var(--transition-base);
+        }
+        .type-traits span:hover {
+            box-shadow: var(--md-sys-elevation-level1);
+        }
+        .type-confidence-bar {
+            background: var(--md-sys-color-surface-container-highest);
+            border-radius: var(--radius-full);
+            height: 6px;
+            margin-top: 24px;
+            overflow: hidden;
+        }
+        .type-confidence-fill {
+            background: var(--md-sys-color-primary);
+            border-radius: var(--radius-full);
+            height: 6px;
+            transition: width var(--md-sys-motion-duration-medium4) var(--md-sys-motion-easing-emphasized-decelerate);
+        }
+        .type-confidence-label {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+        .dim-card {
+            background: var(--md-sys-color-surface);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--md-sys-elevation-level1);
+            transition: box-shadow var(--transition-base), transform var(--transition-base);
+        }
+        .dim-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 4px;
+        }
+        .dim-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--md-sys-color-surface-tint);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-base);
+        }
+        .dim-card:hover {
+            box-shadow: var(--md-sys-elevation-level3);
+            transform: translateY(-1px);
+        }
+        .dim-card:hover::after {
+            opacity: var(--md-sys-state-hover-opacity);
+        }
+        .mbti-card::before { background: var(--md-sys-color-primary); }
+        .big5-card::before { background: var(--md-sys-color-secondary); }
+        .dim-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .dim-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--md-sys-color-on-surface);
+        }
+        .dim-pref {
+            display: inline-flex;
+            align-items: center;
+            height: 32px;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 0 16px;
+            border-radius: var(--radius-full);
+            transition: box-shadow var(--transition-base);
+        }
+        .dim-pref.mbti-pref {
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+        }
+        .dim-pref.big5-pref {
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+        }
+        .dim-pref.neutral {
+            background: var(--md-sys-color-surface-container-high);
+            color: var(--md-sys-color-on-surface-variant);
+        }
+        .dim-pref:hover {
+            box-shadow: var(--md-sys-elevation-level1);
+        }
+        .score-bar-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .bar-label-left, .bar-label-right {
+            font-size: 12px;
+            font-weight: 500;
+            width: 72px;
+            text-align: center;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+        .score-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--md-sys-color-surface-container-highest);
+            border-radius: var(--radius-full);
+            position: relative;
+            overflow: hidden;
+        }
+        .score-bar-fill {
+            height: 8px;
+            border-radius: var(--radius-full);
+            transition: width var(--md-sys-motion-duration-medium4) var(--md-sys-motion-easing-emphasized-decelerate);
+            position: relative;
+        }
+        .score-bar-fill.mbti-fill { background: var(--md-sys-color-primary); }
+        .score-bar-fill.big5-fill { background: var(--md-sys-color-secondary); }
+        .score-bar-fill.neutral-fill { background: var(--md-sys-color-outline); }
+        .dim-stats {
+            display: flex;
+            gap: 24px;
+            font-size: 13px;
+            color: var(--md-sys-color-on-surface-variant);
+            margin-bottom: 12px;
+        }
+        .level-desc {
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        .level-traits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .level-traits span {
+            display: inline-flex;
+            align-items: center;
+            height: 28px;
+            font-size: 12px;
+            padding: 0 12px;
+            border-radius: var(--radius-full);
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            transition: box-shadow var(--transition-base);
+        }
+        .level-traits span:hover {
+            box-shadow: var(--md-sys-elevation-level1);
+        }
+        .confidence-bar-container {
+            background: var(--md-sys-color-surface-container-highest);
+            border-radius: var(--radius-full);
+            height: 6px;
+            overflow: hidden;
+        }
+        .confidence-bar {
+            height: 6px;
+            border-radius: var(--radius-full);
+            transition: width var(--md-sys-motion-duration-medium4) var(--md-sys-motion-easing-emphasized-decelerate);
+            background: var(--md-sys-color-tertiary);
+        }
+        .confidence-bar.low {
+            background: var(--color-warning);
+        }
+        .confidence-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 12px;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+        .evidence-list {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--md-sys-color-outline-variant);
+        }
+        .evidence-empty {
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+            padding: 16px;
+            text-align: center;
+            font-style: italic;
+        }
+        .evidence-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
+            font-size: 14px;
+        }
+        .evidence-item:last-child { border-bottom: none; }
+        .evidence-pole {
+            font-weight: 700;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .pole-E { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-primary); }
+        .pole-I { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-tertiary); }
+        .pole-S { background: rgba(245,158,11,0.12); color: var(--color-warning); }
+        .pole-N { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-secondary); }
+        .pole-T { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-primary); }
+        .pole-F { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-tertiary); }
+        .pole-J { background: rgba(245,158,11,0.12); color: var(--color-warning); }
+        .pole-P { background: var(--md-sys-color-error-container); color: var(--color-danger); }
+        .pole-O { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-secondary); }
+        .pole-C { background: rgba(245,158,11,0.12); color: var(--color-warning); }
+        .pole-A { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-tertiary); }
+        .pole-high { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-secondary); }
+        .pole-low { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-tertiary); }
+        .evidence-weight {
+            font-size: 11px;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .weight-3 { background: var(--md-sys-color-error-container); color: var(--color-danger); }
+        .weight-2 { background: rgba(245,158,11,0.10); color: #d97706; }
+        .weight-1 { background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface-variant); }
+        .evidence-signal {
+            flex: 1;
+            color: var(--md-sys-color-on-surface-variant);
+            line-height: 1.6;
+        }
+        .evidence-context {
+            color: var(--md-sys-color-on-surface-variant);
+            opacity: 0.8;
+            font-size: 13px;
+            margin-top: 4px;
+            display: block;
+        }
+        .evidence-date {
+            font-size: 12px;
+            color: var(--md-sys-color-on-surface-variant);
+            opacity: 0.7;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .comparison-section {
+            background: var(--md-sys-color-surface);
+            box-shadow: var(--md-sys-elevation-level1);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            margin-bottom: 16px;
+            transition: box-shadow var(--transition-base), transform var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+        .comparison-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--md-sys-color-surface-tint);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-base);
+        }
+        .comparison-section:hover {
+            box-shadow: var(--md-sys-elevation-level3);
+            transform: translateY(-1px);
+        }
+        .comparison-section:hover::before {
+            opacity: var(--md-sys-state-hover-opacity);
+        }
+        .comparison-note {
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 14px;
+        }
+        .comparison-table th,
+        .comparison-table td {
+            vertical-align: middle;
+        }
+        .comparison-table th {
+            font-size: 13px;
+            font-weight: 500;
+            padding: 14px 12px;
+            background: var(--md-sys-color-surface-container);
+            color: var(--md-sys-color-on-surface-variant);
+            text-align: left;
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        }
+        .comparison-table th:first-child { border-radius: var(--radius-md) 0 0 0; }
+        .comparison-table th:last-child { border-radius: 0 var(--radius-md) 0 0; }
+        .comparison-table td {
+            padding: 16px 12px;
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
+            color: var(--md-sys-color-on-surface-variant);
+            transition: background var(--transition-base);
+        }
+        .comparison-table tr:last-child td:first-child { border-radius: 0 0 0 var(--radius-md); }
+        .comparison-table tr:last-child td:last-child { border-radius: 0 0 var(--radius-md) 0; }
+        .comparison-table tr:hover td {
+            background: var(--md-sys-color-surface-container-low);
+        }
+        .comp-mbti {
+            font-weight: 700;
+            color: var(--md-sys-color-primary);
+            text-align: center;
+            font-family: "Roboto", "Google Sans", "SF Pro Display", sans-serif;
+        }
+        .comp-big5 {
+            font-weight: 700;
+            color: var(--md-sys-color-secondary);
+            text-align: center;
+            font-family: "Roboto", "Google Sans", "SF Pro Display", sans-serif;
+        }
+        .comp-score {
+            text-align: center;
+            font-family: "Roboto", "Google Sans", "SF Pro Display", sans-serif;
+            font-weight: 600;
+            color: var(--md-sys-color-on-surface);
+        }
+        .comp-strength {
+            color: var(--md-sys-color-on-surface-variant);
+        }
+        .comp-label { color: var(--md-sys-color-on-surface-variant); }
+        .timeline-section {
+            background: var(--md-sys-color-surface);
+            box-shadow: var(--md-sys-elevation-level1);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            margin-bottom: 16px;
+            transition: box-shadow var(--transition-base), transform var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+        .timeline-section::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--md-sys-color-surface-tint);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-base);
+        }
+        .timeline-section:hover {
+            box-shadow: var(--md-sys-elevation-level3);
+            transform: translateY(-1px);
+        }
+        .timeline-section:hover::before {
+            opacity: var(--md-sys-state-hover-opacity);
+        }
+        .timeline-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--md-sys-color-on-surface);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .timeline-empty {
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+            text-align: center;
+            padding: 24px;
+        }
+        .observation-timeline {
+            position: relative;
+        }
+        .observation-timeline::before {
+            content: "";
+            position: absolute;
+            left: 46px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--md-sys-color-outline-variant);
+        }
+        .timeline-item {
+            display: flex;
+            gap: 16px;
+            padding: 18px 0;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: 42px;
+            top: 27px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--md-sys-color-surface);
+            border: 2px solid var(--md-sys-color-primary);
+            z-index: 1;
+        }
+        .timeline-date {
+            font-size: 12px;
+            color: var(--md-sys-color-on-surface-variant);
+            width: 36px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            height: 28px;
+        }
+        .timeline-content {
+            flex: 1;
+            padding-left: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .timeline-tags {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .timeline-dim,
+        .timeline-pole,
+        .timeline-weight {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 28px;
+            line-height: 1;
+            font-size: 12px;
+            transition: box-shadow var(--transition-base);
+        }
+        .timeline-dim {
+            padding: 0 10px;
+            background: var(--md-sys-color-surface-container);
+            border-radius: var(--radius-sm);
+            color: var(--md-sys-color-on-surface-variant);
+            font-family: "Roboto", "Google Sans", "SF Pro Display", sans-serif;
+            font-weight: 500;
+        }
+        .timeline-pole {
+            font-weight: 700;
+            min-width: 20px;
+            color: var(--md-sys-color-primary);
+        }
+        .timeline-weight {
+            padding: 0 10px;
+            border-radius: var(--radius-full);
+            background: var(--md-sys-color-surface-container-high);
+            color: var(--md-sys-color-on-surface-variant);
+            font-weight: 500;
+        }
+        .timeline-tags span:hover {
+            box-shadow: var(--md-sys-elevation-level1);
+        }
+        .timeline-signal {
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+            line-height: 1.6;
+        }
+        .timeline-context {
+            font-size: 13px;
+            color: var(--md-sys-color-on-surface-variant);
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+        .history-section {
+            background: var(--md-sys-color-surface);
+            box-shadow: var(--md-sys-elevation-level1);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            margin-bottom: 16px;
+            transition: box-shadow var(--transition-base), transform var(--transition-base);
+        }
+        .history-section:hover {
+            box-shadow: var(--md-sys-elevation-level3);
+            transform: translateY(-1px);
+        }
+        .history-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--md-sys-color-on-surface);
+            margin-bottom: 20px;
+        }
+        .scientific-note {
+            background: var(--md-sys-color-surface);
+            box-shadow: var(--md-sys-elevation-level1);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            margin-top: 28px;
+            font-size: 14px;
+            color: var(--md-sys-color-on-surface-variant);
+            line-height: 1.8;
+            transition: box-shadow var(--transition-base), transform var(--transition-base);
+        }
+        .scientific-note:hover {
+            box-shadow: var(--md-sys-elevation-level3);
+            transform: translateY(-1px);
+        }
+        .scientific-note strong {
+            color: var(--md-sys-color-on-surface);
+            font-weight: 600;
+        }
+        .footer {
+            text-align: center;
+            font-size: 13px;
+            color: var(--md-sys-color-on-surface-variant);
+            opacity: 0.7;
+            padding: 40px 0;
+            line-height: 1.8;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card, .header, .data-warning, .scientific-note, .type-card, .comparison-section, .timeline-section, .history-section {
+            animation: fadeInUp var(--md-sys-motion-duration-medium3) var(--md-sys-motion-easing-emphasized-decelerate) both;
+        }
+        .header { animation-delay: 0ms; }
+        .data-warning { animation-delay: 40ms; }
+        .radar-section { animation-delay: 80ms; }
+        .comparison-section { animation-delay: 120ms; }
+        .type-card { animation-delay: 160ms; }
+        .dim-card { animation-delay: 200ms; }
+        .timeline-section { animation-delay: 240ms; }
+        .history-section { animation-delay: 280ms; }
+        .scientific-note { animation-delay: 320ms; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-title">双框架人格画像</div>
+            <div class="header-subtitle">MBTI + Big Five OCEAN | 基于行为信号观察的持续评估 | 生成于 {GENERATED_DATE}</div>
+            <div class="header-dual">
+                <div class="header-mbti">
+                    <div class="header-mbti-type">ISTJ</div>
+                    <div class="header-mbti-name">The Inspector 检查员</div>
+                    <div class="header-mbti-conf">置信度: 15%</div>
+                </div>
+                <div class="header-big5">
+                    <div class="header-big5-profile">
+                        <span>O</span>务实创新平衡型
+                        <span>C</span>严谨规划型
+                        <span>E</span>深度内省型
+                        <span>A</span>原则合作型
+                        <span>N</span>情绪稳健型
+                    </div>
+                    <div class="header-big5-conf">Big Five 置信度: 12%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-warning">
+            {DATA_WARNING}
+        </div>
+
+        <div class="card radar-section">
+            <div class="card-title">
+                <span class="card-title-icon mbti"></span>
+                双框架雷达图
+            </div>
+            <div class="radar-grid">
+                <div class="radar-item">
+                    <div class="framework-badge badge-mbti">MBTI 四维度</div>
+                    <svg viewBox="-20 -20 460 460" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="-20" y="-20" width="460" height="460" fill="rgba(250,250,252,0.55)" rx="10"/>
+                        <polygon points="200.0,162.5 237.5,200.0 200.0,237.5 162.5,200.0" fill="none" stroke="#e5e5ea" stroke-width="1"/>
+                        <polygon points="200.0,125.0 275.0,200.0 200.0,275.0 125.0,200.0" fill="none" stroke="#e5e5ea" stroke-width="1"/>
+                        <polygon points="200.0,87.5 312.5,200.0 200.0,312.5 87.5,200.0" fill="none" stroke="#e5e5ea" stroke-width="1"/>
+                        <polygon points="200.0,50.0 350.0,200.0 200.0,350.0 50.0,200.0" fill="none" stroke="#e5e5ea" stroke-width="1"/>
+                        <line x1="200" y1="200" x2="200.0" y2="50.0" stroke="#d1d1d6" stroke-width="1"/>
+                        <line x1="200" y1="200" x2="350.0" y2="200.0" stroke="#d1d1d6" stroke-width="1"/>
+                        <line x1="200" y1="200" x2="200.0" y2="350.0" stroke="#d1d1d6" stroke-width="1"/>
+                        <line x1="200" y1="200" x2="50.0" y2="200.0" stroke="#d1d1d6" stroke-width="1"/>
+                        <polygon points="200.0,125.0 207.5,200.0 200.0,350.0 50.0,200.0" fill="rgba(91,141,239,0.15)" stroke="rgba(91,141,239,0.7)" stroke-width="2"/>
+                        <circle cx="200.0" cy="125.0" r="4" fill="#5b8def"/><circle cx="207.5" cy="200.0" r="4" fill="#5b8def"/><circle cx="200.0" cy="350.0" r="4" fill="#5b8def"/><circle cx="50.0" cy="200.0" r="4" fill="#5b8def"/>
+                        <text x="200" y="28" font-size="13" fill="#86868b" text-anchor="middle">F 情感</text><text x="200" y="378" font-size="13" fill="#86868b" text-anchor="middle">T 思维</text>
+                        <text x="368" y="196" font-size="13" fill="#86868b" text-anchor="middle">E 外向</text><text x="32" y="196" font-size="13" fill="#86868b" text-anchor="middle">I 内向</text>
+                        <text x="32" y="378" font-size="13" fill="#86868b" text-anchor="middle">N 直觉</text><text x="368" y="378" font-size="13" fill="#86868b" text-anchor="middle">S 实感</text>
+                        <text x="368" y="28" font-size="13" fill="#86868b" text-anchor="middle">P 感知</text><text x="32" y="28" font-size="13" fill="#86868b" text-anchor="middle">J 判断</text>
+                        <text x="178" y="148" font-size="11" fill="#5b8def" text-anchor="middle">50</text>
+                        <text x="252" y="210" font-size="11" fill="#5b8def" text-anchor="middle">0</text>
+                        <text x="222" y="262" font-size="11" fill="#5b8def" text-anchor="middle">100</text>
+                        <text x="148" y="200" font-size="11" fill="#5b8def" text-anchor="middle">100</text>
+                    </svg>
+                    <div class="radar-label">四维度菱形雷达 | 0-100 分数</div>
+                </div>
+                <div class="radar-item">
+                    <div class="framework-badge badge-big5">Big Five 五维度</div>
+                    <svg viewBox="-20 -20 460 480" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="-20" y="-20" width="460" height="480" fill="rgba(250,250,252,0.55)" rx="10"/>
+                        <polygon points="237.5,200.0 211.6,235.7 169.7,222.0 169.7,178.0 211.6,164.3" fill="none" stroke="#e5e5ea" stroke-width="1"/>
+                        <polygon points="275.0,200.0 223.2,271.3 139.3,244.1 139.3,155.9 223.2,128.7" fill="none" stroke="#e5e5ea" stroke-width="1"/>
+                        <polygon points="312.5,200.0 234.8,307.0 109.0,266.1 109.0,133.9 234.8,93.0" fill="none" stroke="#e5e5ea" stroke-width="1"/>
+                        <polygon points="350.0,200.0 246.4,342.7 78.6,288.2 78.6,111.8 246.4,57.3" fill="none" stroke="#e5e5ea" stroke-width="1"/>
+                        <line x1="200" y1="200" x2="350.0" y2="200.0" stroke="#d1d1d6" stroke-width="1"/>
+                        <line x1="200" y1="200" x2="246.4" y2="342.7" stroke="#d1d1d6" stroke-width="1"/>
+                        <line x1="200" y1="200" x2="78.6" y2="288.2" stroke="#d1d1d6" stroke-width="1"/>
+                        <line x1="200" y1="200" x2="78.6" y2="111.8" stroke="#d1d1d6" stroke-width="1"/>
+                        <line x1="200" y1="200" x2="246.4" y2="57.3" stroke="#d1d1d6" stroke-width="1"/>
+                        <polygon points="275.0,200.0 246.4,342.7 193.9,204.4 139.3,155.9 202.3,192.9" fill="rgba(167,139,250,0.15)" stroke="rgba(167,139,250,0.7)" stroke-width="2"/>
+                        <circle cx="275.0" cy="200.0" r="4" fill="#a78bfa"/><circle cx="246.4" cy="342.7" r="4" fill="#a78bfa"/><circle cx="193.9" cy="204.4" r="4" fill="#a78bfa"/><circle cx="202.3" cy="192.9" r="4" fill="#a78bfa"/>
+                        <text x="368" y="200" font-size="13" fill="#86868b" text-anchor="middle">O 开放性</text><text x="252" y="362" font-size="12" fill="#86868b" text-anchor="middle">C 尽责性</text>
+                        <text x="55" y="302" font-size="13" fill="#86868b" text-anchor="middle">E 外倾性</text><text x="55" y="95" font-size="13" fill="#86868b" text-anchor="middle">A 宜人性</text>
+                        <text x="252" y="35" font-size="12" fill="#86868b" text-anchor="middle">N 情绪稳定</text>
+                        <text x="284" y="208" font-size="11" fill="#a78bfa" text-anchor="middle">50</text>
+                        <text x="225" y="288" font-size="11" fill="#a78bfa" text-anchor="middle">100</text>
+                        <text x="133" y="255" font-size="11" fill="#a78bfa" text-anchor="middle">0</text>
+                        <text x="228" y="120" font-size="11" fill="#a78bfa" text-anchor="middle">0</text>
+                        <text x="148" y="200" font-size="11" fill="#a78bfa" text-anchor="middle">务实</text>
+                        <text x="242" y="178" font-size="11" fill="#a78bfa" text-anchor="middle">内省</text>
+                        <text x="242" y="240" font-size="11" fill="#a78bfa" text-anchor="middle">批判</text>
+                        <text x="184" y="142" font-size="11" fill="#a78bfa" text-anchor="middle">灵活</text>
+                    </svg>
+                    <div class="radar-label">五维度五边形雷达 | 低&lt;35 · 中 35-65 · 高&gt;65</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-section">
+            <div class="card-title">
+                <span class="card-title-icon big5"></span>
+                双框架对照
+            </div>
+            <div class="comparison-note">MBTI与Big Five维度的映射关系。绿色=强映射，蓝色=中等映射，黄色=弱映射，紫色=无MBTI对应。</div>
+            <table class="comparison-table">
+                <thead>
+                    <tr><th>MBTI维度</th><th>MBTI分数</th><th>Big5维度</th><th>Big5分数</th><th>对应维度</th><th>映射强度</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="comp-mbti">EI</td>
+                        <td class="comp-score">0</td>
+                        <td class="comp-big5">E</td>
+                        <td class="comp-score">0</td>
+                        <td class="comp-label">外倾性 Extraversion</td>
+                        <td class="comp-strength comp-strong">强</td>
+                    </tr>
+                    <tr>
+                        <td class="comp-mbti">SN</td>
+                        <td class="comp-score">50</td>
+                        <td class="comp-big5">O</td>
+                        <td class="comp-score">50</td>
+                        <td class="comp-label">开放性 Openness</td>
+                        <td class="comp-strength comp-strong">强</td>
+                    </tr>
+                    <tr>
+                        <td class="comp-mbti">JP</td>
+                        <td class="comp-score">100</td>
+                        <td class="comp-big5">C</td>
+                        <td class="comp-score">100</td>
+                        <td class="comp-label">尽责性 Conscientiousness</td>
+                        <td class="comp-strength comp-medium">中等</td>
+                    </tr>
+                    <tr>
+                        <td class="comp-mbti">TF</td>
+                        <td class="comp-score">100</td>
+                        <td class="comp-big5">A</td>
+                        <td class="comp-score">50</td>
+                        <td class="comp-label">宜人性 Agreeableness</td>
+                        <td class="comp-strength comp-weak">弱（部分）</td>
+                    </tr>
+                    <tr>
+                        <td class="comp-mbti"><em>无</em></td>
+                        <td class="comp-score">—</td>
+                        <td class="comp-big5">N</td>
+                        <td class="comp-score">0</td>
+                        <td class="comp-label">神经质 Neuroticism</td>
+                        <td class="comp-strength comp-none">无MBTI对应</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="framework-header">
+            <span class="framework-badge badge-mbti">MBTI</span>
+            <span class="framework-note">直觉型标签 · 便于自我理解和社交分享</span>
+        </div>
+        <div class="type-card">
+            <div class="type-code">ISTJ</div>
+            <div class="type-name">The Inspector（检查员）</div>
+            <div class="type-desc">务实、严谨、可靠。ISTJ重视秩序、事实和经过验证的方法。他们是任何组织的支柱，确保系统顺利运行和标准得到维护。</div>
+            <div class="type-traits">
+                <span>可靠性</span>
+                <span>注重细节</span>
+                <span>系统组织</span>
+                <span>忠诚</span>
+            </div>
+            <div class="type-confidence-bar">
+                <div class="type-confidence-fill" style="width:15.0%"></div>
+            </div>
+            <div class="type-confidence-label">
+                <span>置信度</span>
+                <span>15%</span>
+            </div>
+        </div>
+
+        <div class="dim-card mbti-card">
+            <div class="dim-header">
+                <span class="dim-label">E/I — 外向/内向</span>
+                <span class="dim-pref mbti-pref">I（内向）</span>
+            </div>
+            <div class="score-bar-container">
+                <span class="bar-label-left">E</span>
+                <div class="score-bar">
+                    <div class="score-bar-fill mbti-fill" style="width:0%"></div>
+                </div>
+                <span class="bar-label-right">I</span>
+            </div>
+            <div class="dim-stats">
+                <span>分数: 0/100</span>
+                <span>置信度: 13%</span>
+                <span>E权重: 0 | I权重: 2</span>
+            </div>
+            <div class="confidence-bar-container">
+                <div class="confidence-bar low" style="width:13.33%"></div>
+            </div>
+            <div class="confidence-bar-label">
+                <span>置信度</span>
+                <span>13.33%</span>
+            </div>
+        </div>
+        <div class="evidence-list">
+            <div class="evidence-item">
+                <span class="evidence-pole pole-I">I</span>
+                <span class="evidence-weight weight-2">中</span>
+                <div>
+                    <span class="evidence-signal">沟通风格简洁直接，极少使用修饰语；偏好独立完成工具开发，习惯晚间/周末单独工作</span>
+                    <span class="evidence-context">多会话观察：用户消息简短直接，持续独自构建Hermes技能和自动化工具</span>
+                </div>
+                <span class="evidence-date">2026-07-07</span>
+            </div>
+        </div>
+
+        <div class="dim-card mbti-card">
+            <div class="dim-header">
+                <span class="dim-label">S/N — 实感/直觉</span>
+                <span class="dim-pref neutral">平衡</span>
+            </div>
+            <div class="score-bar-container">
+                <span class="bar-label-left">S</span>
+                <div class="score-bar">
+                    <div class="score-bar-fill neutral-fill" style="width:50%"></div>
+                </div>
+                <span class="bar-label-right">N</span>
+            </div>
+            <div class="dim-stats">
+                <span>分数: 50/100</span>
+                <span>置信度: 13%</span>
+                <span>S权重: 2 | N权重: 2</span>
+            </div>
+            <div class="confidence-bar-container">
+                <div class="confidence-bar low" style="width:13.33%"></div>
+            </div>
+            <div class="confidence-bar-label">
+                <span>置信度</span>
+                <span>13.33%</span>
+            </div>
+        </div>
+        <div class="evidence-list">
+            <div class="evidence-item">
+                <span class="evidence-pole pole-N">N</span>
+                <span class="evidence-weight weight-2">中</span>
+                <div>
+                    <span class="evidence-signal">倾向将经验提炼为可复用的方法论框架（skills/工作流），而非仅记录个例；叙事强调'从→到'的转变</span>
+                    <span class="evidence-context">用户持续创建Hermes skill和工作流，将重复性工作抽象为系统化框架</span>
+                </div>
+                <span class="evidence-date">2026-07-07</span>
+            </div>
+            <div class="evidence-item">
+                <span class="evidence-pole pole-S">S</span>
+                <span class="evidence-weight weight-2">中</span>
+                <div>
+                    <span class="evidence-signal">对交付物有极高精度要求：Excel逐格检查边框对齐、数字格式、颜色规范，文案AI味逐句校准</span>
+                    <span class="evidence-context">用户profile明确记录了多次对Excel单元格级别质量检查和AI味修正的要求</span>
+                </div>
+                <span class="evidence-date">2026-07-07</span>
+            </div>
+        </div>
+
+        <div class="dim-card mbti-card">
+            <div class="dim-header">
+                <span class="dim-label">T/F — 思维/情感</span>
+                <span class="dim-pref mbti-pref">T（思维）</span>
+            </div>
+            <div class="score-bar-container">
+                <span class="bar-label-left">T</span>
+                <div class="score-bar">
+                    <div class="score-bar-fill mbti-fill" style="width:100%"></div>
+                </div>
+                <span class="bar-label-right">F</span>
+            </div>
+            <div class="dim-stats">
+                <span>分数: 100/100</span>
+                <span>置信度: 13%</span>
+                <span>T权重: 2 | F权重: 0</span>
+            </div>
+            <div class="confidence-bar-container">
+                <div class="confidence-bar low" style="width:13.33%"></div>
+            </div>
+            <div class="confidence-bar-label">
+                <span>置信度</span>
+                <span>13.33%</span>
+            </div>
+        </div>
+        <div class="evidence-list">
+            <div class="evidence-item">
+                <span class="evidence-pole pole-T">T</span>
+                <span class="evidence-weight weight-2">中</span>
+                <div>
+                    <span class="evidence-signal">明确要求'不怕说真话'，厌恶静默操作，以效率优先准则评估决策</span>
+                    <span class="evidence-context">用户profile明确写明评价原则：'真话比好听话值钱''讨厌静默操作'</span>
+                </div>
+                <span class="evidence-date">2026-07-07</span>
+            </div>
+        </div>
+
+        <div class="dim-card mbti-card">
+            <div class="dim-header">
+                <span class="dim-label">J/P — 判断/感知</span>
+                <span class="dim-pref mbti-pref">J（判断）</span>
+            </div>
+            <div class="score-bar-container">
+                <span class="bar-label-left">J</span>
+                <div class="score-bar">
+                    <div class="score-bar-fill mbti-fill" style="width:100%"></div>
+                </div>
+                <span class="bar-label-right">P</span>
+            </div>
+            <div class="dim-stats">
+                <span>分数: 100/100</span>
+                <span>置信度: 20%</span>
+                <span>J权重: 3 | P权重: 0</span>
+            </div>
+            <div class="confidence-bar-container">
+                <div class="confidence-bar low" style="width:20.0%"></div>
+            </div>
+            <div class="confidence-bar-label">
+                <span>置信度</span>
+                <span>20%</span>
+            </div>
+        </div>
+        <div class="evidence-list">
+            <div class="evidence-item">
+                <span class="evidence-pole pole-J">J</span>
+                <span class="evidence-weight weight-3">强</span>
+                <div>
+                    <span class="evidence-signal">持续创建结构化工作流、定时任务、步骤化技能；对产出要求'一次做对'，追求闭环</span>
+                    <span class="evidence-context">用户profile记录了数十个结构化技能定义、cron job、以及'力争一次做对'的质量标准</span>
+                </div>
+                <span class="evidence-date">2026-07-07</span>
+            </div>
+        </div>
+
+        <div class="framework-header" style="margin-top:36px;">
+            <span class="framework-badge badge-big5">Big Five OCEAN</span>
+            <span class="framework-note">科学验证维度 · 基于因素分析的连续量表</span>
+        </div>
+
+        <div class="dim-card big5-card">
+            <div class="dim-header">
+                <span class="dim-label">O — 开放性</span>
+                <span class="dim-pref big5-pref">务实创新平衡型</span>
+            </div>
+            <div class="score-bar-container">
+                <span class="bar-label-left">探索求新</span>
+                <div class="score-bar">
+                    <div class="score-bar-fill big5-fill" style="width:50%"></div>
+                </div>
+                <span class="bar-label-right">务实实干</span>
+            </div>
+            <div class="dim-stats">
+                <span>分数: 50/100</span>
+                <span>置信度: 13%</span>
+                <span>等级: 务实创新平衡型</span>
+            </div>
+            <div class="level-desc">能在实践和创新之间灵活切换。既尊重传统方法，也愿意尝试新思路。</div>
+            <div class="level-traits">
+                <span>适应力强</span>
+                <span>灵活切换</span>
+                <span>稳定桥梁</span>
+            </div>
+            <div class="confidence-bar-container">
+                <div class="confidence-bar low" style="width:13.33%"></div>
+            </div>
+            <div class="confidence-bar-label">
+                <span>置信度</span>
+                <span>13.33%</span>
+            </div>
+        </div>
+        <div class="evidence-list">
+            <div class="evidence-item">
+                <span class="evidence-pole pole-high">高</span>
+                <span class="evidence-weight weight-2">中</span>
+                <div>
+                    <span class="evidence-signal">倾向将经验提炼为可复用的方法论框架（skills/工作流），而非仅记录个例；叙事强调'从→到'的转变</span>
+                    <span class="evidence-context">用户持续创建Hermes skill和工作流，将重复性工作抽象为系统化框架</span>
+                </div>
+                <span class="evidence-date">2026-07-07</span>
+            </div>
+            <div class="evidence-item">
+                <span class="evidence-pole pole-low">低</span>
+                <span class="evidence-weight weight-2">中</span>
+                <div>
+                    <span class="evidence-signal">对交付物有极高精度要求：Excel逐格检查边框对齐、数字格式、颜色规范，文案AI味逐句校准</span>
+                    <span class="evidence-context">用户profile明确记录了多次对Excel单元格级别质量检查和AI味修正的要求</span>
+                </div>
+                <span class="evidence-date">2026-07-07</span>
+            </div>
+        </div>
+
+        <div class="dim-card big5-card">
+            <div class="dim-header">
+                <span class="dim-label">C — 尽责性</span>
+                <span class="dim-pref big5-pref">严谨规划型</span>
+            </div>
+            <div class="score-bar-container">
+                <span class="bar-label-left">严谨规划</span>
+                <div class="score-bar">
+                    <div class="score-bar-fill big5-fill" style="width:100%"></div>
+                </div>
+                <span class="bar-label-right">灵活自发</span>
+            </div>
+            <div class="dim-stats">
+                <span>分数: 100/100</span>
+                <span>置信度: 20%</span>
+                <span>等级: 严谨规划型</span>
+            </div>
+            <div class="level-desc">高度组织化，有强烈的目标驱动力和时间管理意识。</div>
+            <div class="level-traits">
+                <span>高执行力</span>
+                <span>可靠</span>
+                <span>注重细节规范</span>
+            </div>
+            <div class="confidence-bar-container">
+                <div class="confidence-bar low" style="width:20.0%"></div>
+            </div>
+            <div class="confidence-bar-label">
+                <span>置信度</span>
+                <span>20%</span>
+            </div>
+        </div>
+        <div class="evidence-list">
+            <div class="evidence-item">
+                <span class="evidence-pole pole-high">高</span>
+                <span class="evidence-weight weight-3">强</span>
+                <div>
+                    <span class="evidence-signal">持续创建结构化工作流、定时任务、步骤化技能；对产出要求'一次做对'，追求闭环</span>
+                    <span class="evidence-context">用户profile记录了数十个结构化技能定义、cron job、以及'力争一次做对'的质量标准</span>
+                </div>
+                <span class="evidence-date">2026-07-07</span>
+            </div>
+        </div>
+
+        <div class="dim-card big5-card">
+            <div class="dim-header">
+                <span class="dim-label">E — 外倾性</span>
+                <span class="dim-pref big5-pref">深度内省型</span>
+            </div>
+            <div class="score-bar-container">
+                <span class="bar-label-left">社交活力</span>
+                <div class="score-bar">
+                    <div class="score-bar-fill big5-fill" style="width:0%"></div>
+                </div>
+                <span class="bar-label-right">深度内省</span>
+            </div>
+            <div class="dim-stats">
+                <span>分数: 0/100</span>
+                <span>置信度: 13%</span>
+                <span>等级: 深度内省型</span>
+            </div>
+            <div class="level-desc">独立思考者，在安静环境中表现最佳。沟通风格精炼。</div>
+            <div class="level-traits">
+                <span>深层分析</span>
+                <span>独立判断</span>
+                <span>专注力强</span>
+            </div>
+            <div class="confidence-bar-container">
+                <div class="confidence-bar low" style="width:13.33%"></div>
+            </div>
+            <div class="confidence-bar-label">
+                <span>置信度</span>
+                <span>13.33%</span>
+            </div>
+        </div>
+        <div class="evidence-list">
+            <div class="evidence-item">
+                <span class="evidence-pole pole-low">低</span>
+                <span class="evidence-weight weight-2">中</span>
+                <div>
+                    <span class="evidence-signal">沟通风格简洁直接，极少使用修饰语；偏好独立完成工具开发，习惯晚间/周末单独工作</span>
+                    <span class="evidence-context">多会话观察：用户消息简短直接，持续独自构建Hermes技能和自动化工具</span>
+                </div>
+                <span class="evidence-date">2026-07-07</span>
+            </div>
+        </div>
+
+        <div class="dim-card big5-card">
+            <div class="dim-header">
+                <span class="dim-label">A — 宜人性</span>
+                <span class="dim-pref neutral">待观察</span>
+            </div>
+            <div class="score-bar-container">
+                <span class="bar-label-left">温暖协作</span>
+                <div class="score-bar">
+                    <div class="score-bar-fill big5-fill" style="width:50%"></div>
+                </div>
+                <span class="bar-label-right">独立批判</span>
+            </div>
+            <div class="dim-stats">
+                <span>分数: 50/100</span>
+                <span>置信度: 0%</span>
+                <span>等级: 原则合作型</span>
+            </div>
+            <div class="level-desc">在合作与独立判断之间平衡。能体谅他人，也为原则发声。</div>
+            <div class="level-traits">
+                <span>同理心+批判思维</span>
+                <span>调解角色</span>
+            </div>
+            <div class="confidence-bar-container">
+                <div class="confidence-bar" style="width:0.0%"></div>
+            </div>
+            <div class="confidence-bar-label">
+                <span>置信度</span>
+                <span>0%</span>
+            </div>
+        </div>
+        <div class="evidence-list">
+            <div class="evidence-empty">尚无观察数据</div>
+        </div>
+
+        <div class="dim-card big5-card">
+            <div class="dim-header">
+                <span class="dim-label">N — 神经质/情绪稳定性</span>
+                <span class="dim-pref big5-pref">情绪稳健型</span>
+            </div>
+            <div class="score-bar-container">
+                <span class="bar-label-left">情绪敏感</span>
+                <div class="score-bar">
+                    <div class="score-bar-fill big5-fill" style="width:0%"></div>
+                </div>
+                <span class="bar-label-right">情绪稳健</span>
+            </div>
+            <div class="dim-stats">
+                <span>分数: 0/100</span>
+                <span>置信度: 13%</span>
+                <span>等级: 情绪稳健型</span>
+            </div>
+            <div class="level-desc">情绪波动小，面对压力保持冷静和理性。自信度高。</div>
+            <div class="level-traits">
+                <span>压力应对力强</span>
+                <span>决策稳定</span>
+                <span>自信</span>
+            </div>
+            <div class="confidence-bar-container">
+                <div class="confidence-bar low" style="width:13.33%"></div>
+            </div>
+            <div class="confidence-bar-label">
+                <span>置信度</span>
+                <span>13.33%</span>
+            </div>
+        </div>
+        <div class="evidence-list">
+            <div class="evidence-item">
+                <span class="evidence-pole pole-low">低</span>
+                <span class="evidence-weight weight-2">中</span>
+                <div>
+                    <span class="evidence-signal">表达决策自信，少有自我怀疑或寻求确认的语言；沟通中不使用修饰性/弱化性表达</span>
+                    <span class="evidence-context">多会话观察：用户表达观点直接明确，不频繁确认或请求验证</span>
+                </div>
+                <span class="evidence-date">2026-07-07</span>
+            </div>
+        </div>
+
+        <div class="card timeline-section">
+            <div class="timeline-title">
+                <span class="card-title-icon mbti"></span>
+                近期行为观察
+            </div>
+            <div class="observation-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">07-07</div>
+                    <div class="timeline-content">
+                        <div class="timeline-tags">
+                            <span class="timeline-dim">EI</span>
+                            <span class="timeline-pole" style="color:#2dd4bf">I</span>
+                            <span class="timeline-weight" style="background:rgba(217,119,6,0.10);color:#d97706">中</span>
+                        </div>
+                        <div class="timeline-signal">沟通风格简洁直接，极少使用修饰语；偏好独立完成工具开发，习惯晚间/周末单独工作</div>
+                        <div class="timeline-context">多会话观察：用户消息简短直接，持续独自构建Hermes技能和自动化工具</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">07-07</div>
+                    <div class="timeline-content">
+                        <div class="timeline-tags">
+                            <span class="timeline-dim">SN</span>
+                            <span class="timeline-pole" style="color:#a78bfa">N</span>
+                            <span class="timeline-weight" style="background:rgba(217,119,6,0.10);color:#d97706">中</span>
+                        </div>
+                        <div class="timeline-signal">倾向将经验提炼为可复用的方法论框架（skills/工作流），而非仅记录个例；叙事强调'从→到'的转变</div>
+                        <div class="timeline-context">用户持续创建Hermes skill和工作流，将重复性工作抽象为系统化框架</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">07-07</div>
+                    <div class="timeline-content">
+                        <div class="timeline-tags">
+                            <span class="timeline-dim">SN</span>
+                            <span class="timeline-pole" style="color:#d97706">S</span>
+                            <span class="timeline-weight" style="background:rgba(217,119,6,0.10);color:#d97706">中</span>
+                        </div>
+                        <div class="timeline-signal">对交付物有极高精度要求：Excel逐格检查边框对齐、数字格式、颜色规范，文案AI味逐句校准</div>
+                        <div class="timeline-context">用户profile明确记录了多次对Excel单元格级别质量检查和AI味修正的要求</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">07-07</div>
+                    <div class="timeline-content">
+                        <div class="timeline-tags">
+                            <span class="timeline-dim">TF</span>
+                            <span class="timeline-pole" style="color:#5b8def">T</span>
+                            <span class="timeline-weight" style="background:rgba(217,119,6,0.10);color:#d97706">中</span>
+                        </div>
+                        <div class="timeline-signal">明确要求'不怕说真话'，厌恶静默操作，以效率优先准则评估决策</div>
+                        <div class="timeline-context">用户profile明确写明评价原则：'真话比好听话值钱''讨厌静默操作'</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">07-07</div>
+                    <div class="timeline-content">
+                        <div class="timeline-tags">
+                            <span class="timeline-dim">JP</span>
+                            <span class="timeline-pole" style="color:#d97706">J</span>
+                            <span class="timeline-weight" style="background:rgba(248,113,113,0.10);color:#f87171">强</span>
+                        </div>
+                        <div class="timeline-signal">持续创建结构化工作流、定时任务、步骤化技能；对产出要求'一次做对'，追求闭环</div>
+                        <div class="timeline-context">用户profile记录了数十个结构化技能定义、cron job、以及'力争一次做对'的质量标准</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">07-07</div>
+                    <div class="timeline-content">
+                        <div class="timeline-tags">
+                            <span class="timeline-dim">N</span>
+                            <span class="timeline-pole" style="color:#2dd4bf">低</span>
+                            <span class="timeline-weight" style="background:rgba(217,119,6,0.10);color:#d97706">中</span>
+                        </div>
+                        <div class="timeline-signal">表达决策自信，少有自我怀疑或寻求确认的语言；沟通中不使用修饰性/弱化性表达</div>
+                        <div class="timeline-context">多会话观察：用户表达观点直接明确，不频繁确认或请求验证</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card history-section">
+            <div class="history-title">评估历史</div>
+            <div class="timeline-empty">尚无评估历史记录</div>
+        </div>
+
+        <div class="scientific-note">
+            <strong>关于双框架的科学说明：</strong><br>
+            MBTI 基于 Jung 的心理类型理论，提供直觉型标签便于自我理解，但科学验证较弱（低重测信度、二分法强制归类）。<br>
+            Big Five（OCEAN）是学术界最广泛认可的人格框架，基于因素分析发现，连续量表而非二分法，跨文化验证，预测效度更强。<br>
+            双框架同时呈现，互补使用：MBTI 用于直觉理解，Big Five 用于科学参考。Neuroticism（神经质）维度是 Big Five 独有的、MBTI 缺失的重要维度。<br>
+            <em>此评估基于日常沟通中的行为信号观察，非临床心理学诊断。结果仅供自我认知参考。</em>
+        </div>
+
+        <div class="footer">
+            总观察数: 6 | 创建日期: 2026-07-07 | 最后更新: 2026-07-07
+            <br>双框架人格画像 — MBTI + Big Five OCEAN | 基于日常沟通行为信号的持续评估
+        </div>
+    </div>
+</body>
+</html>
